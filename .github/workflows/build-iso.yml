@@ -19,16 +19,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Free disk space on the runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune -af || true
+          df -h /
+
       - name: Build ISO in a Debian 13 container
         run: bash scripts/build-in-docker.sh "$VARIANT"
 
-      - name: Prepare files for download (split if > 1.9 GiB)
+      - name: Free build leftovers (keep only the ISO)
         run: |
           sudo chown -R "$USER" artifacts
+          sudo rm -rf build
+          sudo docker system prune -af || true
+          df -h /
+
+      - name: Boot test in QEMU (virtual CD, no USB)
+        id: boottest
+        continue-on-error: true
+        run: |
+          sudo apt-get update && sudo apt-get install -y qemu-system-x86
+          sudo chmod 666 /dev/kvm || true
+          python3 tools/boot-smoke.py artifacts/$VARIANT/amd64/PlainOS-*-AMD64.iso --timeout 1500
+
+      - name: Prepare files for download (split if > 1.9 GiB)
+        run: |
           mkdir -p release
           iso="$(ls artifacts/$VARIANT/amd64/PlainOS-*-AMD64.iso | head -1)"
           name="$(basename "$iso")"
-          cp "$iso" "release/$name"
+          ln "$iso" "release/$name"          # hard link: no second copy of the ISO
           cd release
           sha256sum "$name" > SHA256SUMS
           size=$(stat -c %s "$name")
@@ -38,14 +58,6 @@ jobs:
             echo "SPLIT=1" >> "$GITHUB_ENV"
           fi
           ls -lh
-
-      - name: Boot test in QEMU (virtual CD, no USB)
-        id: boottest
-        continue-on-error: true
-        run: |
-          sudo apt-get update && sudo apt-get install -y qemu-system-x86
-          sudo chmod 666 /dev/kvm || true
-          python3 tools/boot-smoke.py artifacts/$VARIANT/amd64/PlainOS-*-AMD64.iso --timeout 1500
 
       - name: Publish GitHub Release (download link)
         run: |
