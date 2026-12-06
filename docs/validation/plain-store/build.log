@@ -1,0 +1,9 @@
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/PlainOS/build/plain-store
+[1/7] Automatic MOC for target plain-store-engine
+[2/6] Building CXX object CMakeFiles/plain-store-engine.dir/src/FlatpakService.cpp.o
+[3/6] Linking CXX static library libplain-store-engine.a
+[4/6] Linking CXX executable store-tests
+[5/6] Linking CXX executable plain-store
+[6/6] Linking CXX executable store-integration

@@ -1,0 +1,34 @@
+name: Plain Store Debian 13
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    container: debian:13-slim
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install official Debian build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential cmake ninja-build pkg-config \
+            qt6-base-dev qt6-declarative-dev qt6-tools-dev qt6-tools-dev-tools \
+            libpackagekitqt6-dev libappstreamqt-dev libflatpak-dev qt6-svg-plugins \
+            libxkbcommon-dev qml6-module-qtquick qml6-module-qtquick-controls \
+            qml6-module-qtquick-layouts qml6-module-qtquick-window \
+            qml6-module-qtqml-workerscript qml6-module-qtquick-templates appstream \
+            flatpak packagekit dpkg-dev python3 qml6-module-qttest qml6-module-qtcore
+          useradd --create-home builder
+          chown -R builder "$GITHUB_WORKSPACE"
+      - name: Compile and run unprivileged native tests
+        run: |
+          runuser -u builder -- scripts/build-store.sh
+          runuser -u builder -- env QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
+            ctest --test-dir build/plain-store --output-on-failure
+          runuser -u builder -- python3 -m unittest discover -s tests/integration -v
+      - name: Build development DEB
+        run: runuser -u builder -- scripts/package-store.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plain-store-debian13-amd64
+          path: artifacts/*.deb

@@ -1,0 +1,21 @@
+# XFCE profile for older and lower-resource computers.
+xfce4-session
+xfce4-panel
+xfce4-settings
+xfdesktop4
+xfwm4
+xfce4-terminal
+thunar
+lightdm
+lightdm-gtk-greeter
+network-manager-gnome
+pavucontrol
+pipewire
+wireplumber
+xorg
+xserver-xorg-video-vesa
+xserver-xorg-input-libinput
+libgl1-mesa-dri
+fonts-noto-core
+firefox-esr
+python3

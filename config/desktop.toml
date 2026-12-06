@@ -1,0 +1,5 @@
+# Declarative project defaults; only documented integrations apply them.
+backend = "plasma6"
+session = "wayland"
+dock_position = "bottom"
+dock_size = 56

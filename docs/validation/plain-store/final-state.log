@@ -1,0 +1,11 @@
+
+--- Final real inventory checks ---
+User Flatpak remotes:
+
+System Flatpak remotes:
+
+hello installed?
+No — test package removed
+Name:		apt
+Description:	APT
+Author:	Daniel Nicoletti <dantti12@gmail.com>, Matthias Klumpp <mak@debian.org>

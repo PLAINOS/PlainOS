@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.plainos.midnight",
+    "Name": "PlainOS Midnight",
+    "Name[fr]": "PlainOS Minuit",
+    "Description": "Original PlainOS midnight, violet and cyan desktop surfaces",
+    "Version": "1.0.0",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "PlainOS contributors"
+      }
+    ]
+  },
+  "X-Plasma-API": "5.0"
+}

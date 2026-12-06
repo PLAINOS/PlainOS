@@ -1,0 +1,8 @@
+apps/plain-store/src/Catalog.cpp: OK
+apps/plain-store/src/Catalog.h: OK
+apps/plain-store/src/FlatpakService.cpp: OK
+apps/plain-store/src/FlatpakService.h: OK
+apps/plain-store/src/Safety.cpp: OK
+apps/plain-store/src/Safety.h: OK
+apps/plain-store/src/StoreBackend.cpp: OK
+apps/plain-store/src/StoreBackend.h: OK

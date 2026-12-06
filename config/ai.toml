@@ -1,0 +1,11 @@
+# No external provider or local model is integrated at this milestone.
+enabled = false
+provider = "none"
+distribution = "debian"
+suite = "trixie"
+package_manager = "apt"
+send_terminal_context = false
+store_history = false
+# Debian example, when the package exists in the configured repositories:
+# sudo apt update && sudo apt install firefox-esr
+# Never store API keys in this file.

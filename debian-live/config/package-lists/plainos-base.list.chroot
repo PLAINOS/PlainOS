@@ -1,0 +1,28 @@
+# Debian 13 live base. Kernel package is selected for the target architecture by build-iso.sh.
+linux-image-amd64
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+ca-certificates
+debian-archive-keyring
+firmware-linux-free
+firmware-linux
+fwupd
+locales
+sudo
+bash
+zsh
+apt
+dpkg
+network-manager
+iproute2
+nftables
+pciutils
+usbutils
+less
+nano
+
+python3
+
+# Driver / firmware check helpers

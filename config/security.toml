@@ -1,0 +1,7 @@
+telemetry = false
+require_user_confirmation = true
+apt_authentication = "required"
+allowed_repository_origins = ["Debian", "Debian-Security"]
+allow_unauthenticated_packages = false
+allow_kali_repositories = false
+flathub_enabled_by_default = false

@@ -1,0 +1,7 @@
+# Policy defaults; no game or compatibility runtime is installed automatically.
+install_games = false
+install_steam = false
+install_wine = false
+install_lutris = false
+allow_i386 = false
+# Steam may require a deliberate contrib/non-free and multiarch opt-in.

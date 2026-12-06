@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.25)
+project(PlainOS VERSION 0.3.0 LANGUAGES CXX)
+include(CTest)
+option(PLAIN_BUILD_STORE "Build native Plain Store" ON)
+add_subdirectory(design-system)
+if(PLAIN_BUILD_STORE)
+  add_subdirectory(apps/plain-store)
+endif()

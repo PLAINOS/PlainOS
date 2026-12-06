@@ -1,0 +1,28 @@
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/user/PlainOS/build/plain-store
+[0/2] Re-checking globbed directories...
+[1/11] Copying plainos-design qml sources into build dir
+[2/11] Running rcc for resource plainos-design_raw_qml_0
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[3/11] Generating .rcc/qmlcache/plainos-design_Theme_qml.cpp, .rcc/qmlcache/plainos-design_Theme_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[4/11] Building CXX object design-system/CMakeFiles/plainos-design.dir/.qt/rcc/qrc_plainos-design_raw_qml_0.cpp.o
+[5/11] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Theme_qml.cpp.o
+[6/11] Linking CXX static library design-system/libplainos-design.a
+[7/11] Linking CXX executable design-system/plain-design-gallery
+[8/11] Linking CXX executable plain-store
+[9/11] Linking CXX executable design-system/design-settings-tests
+[10/11] Linking CXX executable design-system/design-qml-tests
+CPack: Create package using DEB
+CPack: Install projects
+CPack: - Install project: PlainStore []
+CPack: Create package
+CPackDeb: - Generating dependency list
+CPack: - package: /home/user/PlainOS/build/store-package/plain-store_0.3.0-1_amd64.deb generated.

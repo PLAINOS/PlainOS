@@ -1,0 +1,93 @@
+Internal ctest changing into directory: /home/user/PlainOS/build/plain-store
+Test project /home/user/PlainOS/build/plain-store
+    Start 1: store-unit
+1/6 Test #1: store-unit .......................   Passed    3.45 sec
+    Start 2: store-ui-en
+2/6 Test #2: store-ui-en ......................   Passed    2.59 sec
+    Start 3: store-ui-fr
+3/6 Test #3: store-ui-fr ......................   Passed    2.50 sec
+    Start 4: design-settings
+4/6 Test #4: design-settings ..................   Passed    0.22 sec
+    Start 5: design-qml
+5/6 Test #5: design-qml .......................   Passed    0.12 sec
+    Start 6: design-gallery
+6/6 Test #6: design-gallery ...................   Passed    1.31 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =  10.20 sec
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Actual catalog entries: 1846
+REAL RESOLVER PLAN: QMap((action, QVariant(QString, install))(operations, QVariant(QVariantList, QList(QVariant(QVariantMap, QMap((action, QVariant(QString, install))(id, QVariant(QString, hello;2.10-5;amd64;+manual:debian-stable-main))(name, QVariant(QString, hello))(summary, QVariant(QString, example package based on GNU hello))(version, QVariant(QString, 2.10-5)))))))(permissions, QVariant(QString, ))(source, QVariant(QString, APT / DEB))(title, QVariant(QString, Install · hello))(token, QVariant(QString, cd165bbc-d8e4-48ac-bb9a-6659984d5df5))(warning, QVariant(QString, Review every dependency. Repository signatures do not certify the publisher. Administrator authentication may be requested.)))
+PASS: real catalog, search, APT simulation, rejection (no install)
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Real available updates: 5
+[
+    {
+        "format": "APT / DEB",
+        "id": "login.defs",
+        "installed": true,
+        "key": "update:login.defs;1:4.17.4-2+deb13u1;all;debian-stable-security-main",
+        "name": "login.defs",
+        "package": "login.defs",
+        "packageId": "login.defs;1:4.17.4-2+deb13u1;all;debian-stable-security-main",
+        "scope": "system",
+        "summary": "system user management configuration",
+        "version": "1:4.17.4-2+deb13u1"
+    },
+    {
+        "format": "APT / DEB",
+        "id": "mercurial",
+        "installed": true,
+        "key": "update:mercurial;7.0.1-2+deb13u2;amd64;debian-stable-security-main",
+        "name": "mercurial",
+        "package": "mercurial",
+        "packageId": "mercurial;7.0.1-2+deb13u2;amd64;debian-stable-security-main",
+        "scope": "system",
+        "summary": "easy-to-use, scalable distributed version control system",
+        "version": "7.0.1-2+deb13u2"
+    },
+    {
+        "format": "APT / DEB",
+        "id": "mercurial-common",
+        "installed": true,
+        "key": "update:mercurial-common;7.0.1-2+deb13u2;all;debian-stable-security-main",
+        "name": "mercurial-common",
+        "package": "mercurial-common",
+        "packageId": "mercurial-common;7.0.1-2+deb13u2;all;debian-stable-security-main",
+        "scope": "system",
+        "summary": "easy-to-use, scalable distributed version control system (common files)",
+        "version": "7.0.1-2+deb13u2"
+    },
+    {
+        "format": "APT / DEB",
+        "id": "passwd",
+        "installed": true,
+        "key": "update:passwd;1:4.17.4-2+deb13u1;amd64;debian-stable-security-main",
+        "name": "passwd",
+        "package": "passwd",
+        "packageId": "passwd;1:4.17.4-2+deb13u1;amd64;debian-stable-security-main",
+        "scope": "system",
+        "summary": "change and administer password and group data",
+        "version": "1:4.17.4-2+deb13u1"
+    },
+    {
+        "format": "APT / DEB",
+        "id": "python3-zstandard",
+        "installed": true,
+        "key": "update:python3-zstandard;0.23.0-4;amd64;+auto:debian-stable-main",
+        "name": "python3-zstandard",
+        "package": "python3-zstandard",
+        "packageId": "python3-zstandard;0.23.0-4;amd64;+auto:debian-stable-main",
+        "scope": "system",
+        "summary": "Python bindings for interfacing with Zstandard library",
+        "version": "0.23.0-4"
+    }
+]
+

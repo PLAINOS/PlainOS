@@ -1,0 +1,112 @@
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libcanberra0 libkf6config-bin libkf6config-data libkf6configcore6
+  libkf6coreaddons-data libkf6coreaddons6 libkf6crash6 libkf6dbusaddons-bin
+  libkf6dbusaddons-data libkf6dbusaddons6 libkf6i18n-data libkf6i18n6
+  libkf6i18nqml6 libkf6notifications-data libkf6notifications6
+  libkf6windowsystem-data libkf6windowsystem6 libkirigami-data libkirigami6
+  libkirigamidelegates6 libkirigamidialogs6 libkirigamilayouts6
+  libkirigamiplatform6 libkirigamiprimitives6 libkirigamiprivate6 libogg0
+  libpolkit-qt6-1-1 libqt6waylandclient6 libqt6waylandcompositor6
+  libqt6wlshellintegration6 libtdb1 libvorbis0a libvorbisfile3 libxcb-res0
+  polkit-kde-agent-1 qml6-module-org-kde-kirigami qt6-wayland
+  sound-theme-freedesktop
+Suggested packages:
+  libcanberra-pulse
+The following NEW packages will be installed:
+  libcanberra0 libkf6config-bin libkf6config-data libkf6configcore6
+  libkf6coreaddons-data libkf6coreaddons6 libkf6crash6 libkf6dbusaddons-bin
+  libkf6dbusaddons-data libkf6dbusaddons6 libkf6i18n-data libkf6i18n6
+  libkf6i18nqml6 libkf6notifications-data libkf6notifications6
+  libkf6windowsystem-data libkf6windowsystem6 libkirigami-data libkirigami6
+  libkirigamidelegates6 libkirigamidialogs6 libkirigamilayouts6
+  libkirigamiplatform6 libkirigamiprimitives6 libkirigamiprivate6 libogg0
+  libpolkit-qt6-1-1 libqt6waylandclient6 libqt6waylandcompositor6
+  libqt6wlshellintegration6 libtdb1 libvorbis0a libvorbisfile3 libxcb-res0
+  plain-store polkit-kde-agent-1 qml6-module-org-kde-kirigami qt6-wayland
+  sound-theme-freedesktop
+0 upgraded, 39 newly installed, 0 to remove and 4 not upgraded.
+Inst libtdb1 (2:1.4.13+samba4.22.11+dfsg-0+deb13u1 Debian:13.8/stable [amd64])
+Inst libogg0 (1.3.5-3+b2 Debian:13.8/stable [amd64])
+Inst libvorbis0a (1.3.7-3 Debian:13.8/stable [amd64])
+Inst libvorbisfile3 (1.3.7-3 Debian:13.8/stable [amd64])
+Inst sound-theme-freedesktop (0.8-6~deb13u1 Debian:13.8/stable [all])
+Inst libcanberra0 (0.30-18 Debian:13.8/stable [amd64])
+Inst libkf6config-data (6.13.0-2 Debian:13.8/stable [all])
+Inst libkf6configcore6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkf6config-bin (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkf6coreaddons-data (6.13.0-1 Debian:13.8/stable [all])
+Inst libkf6coreaddons6 (6.13.0-1 Debian:13.8/stable [amd64])
+Inst libkf6crash6 (6.13.0-1 Debian:13.8/stable [amd64])
+Inst libkf6dbusaddons-bin (6.13.0-1 Debian:13.8/stable [amd64])
+Inst libkf6dbusaddons-data (6.13.0-1 Debian:13.8/stable [all])
+Inst libkf6dbusaddons6 (6.13.0-1 Debian:13.8/stable [amd64])
+Inst libkf6i18n-data (6.13.0-1 Debian:13.8/stable [all])
+Inst libkf6i18n6 (6.13.0-1 Debian:13.8/stable [amd64])
+Inst libkf6i18nqml6 (6.13.0-1 Debian:13.8/stable [amd64])
+Inst libkf6notifications-data (6.13.0-1 Debian:13.8/stable [all])
+Inst libkf6notifications6 (6.13.0-1 Debian:13.8/stable [amd64])
+Inst libkf6windowsystem-data (6.13.0-2 Debian:13.8/stable [all])
+Inst libqt6waylandclient6 (6.8.2-4 Debian:13.8/stable [amd64])
+Inst libxcb-res0 (1.17.0-2+b1 Debian:13.8/stable [amd64])
+Inst libkf6windowsystem6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkirigami-data (6.13.0-2 Debian:13.8/stable [all])
+Inst libkirigamiplatform6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkirigami6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkirigamidelegates6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkirigamidialogs6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkirigamilayouts6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkirigamiprimitives6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libkirigamiprivate6 (6.13.0-2 Debian:13.8/stable [amd64])
+Inst libpolkit-qt6-1-1 (0.200.0-4+b1 Debian:13.8/stable [amd64])
+Inst libqt6waylandcompositor6 (6.8.2-4 Debian:13.8/stable [amd64])
+Inst libqt6wlshellintegration6 (6.8.2-4 Debian:13.8/stable [amd64])
+Inst qt6-wayland (6.8.2-4 Debian:13.8/stable [amd64])
+Inst plain-store (0.3.0-1 local-deb [amd64])
+Inst qml6-module-org-kde-kirigami (6.13.0-2 Debian:13.8/stable [amd64])
+Inst polkit-kde-agent-1 (4:6.3.6-1 Debian:13.8/stable [amd64])
+Conf libtdb1 (2:1.4.13+samba4.22.11+dfsg-0+deb13u1 Debian:13.8/stable [amd64])
+Conf libogg0 (1.3.5-3+b2 Debian:13.8/stable [amd64])
+Conf libvorbis0a (1.3.7-3 Debian:13.8/stable [amd64])
+Conf libvorbisfile3 (1.3.7-3 Debian:13.8/stable [amd64])
+Conf sound-theme-freedesktop (0.8-6~deb13u1 Debian:13.8/stable [all])
+Conf libcanberra0 (0.30-18 Debian:13.8/stable [amd64])
+Conf libkf6config-data (6.13.0-2 Debian:13.8/stable [all])
+Conf libkf6configcore6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkf6config-bin (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkf6coreaddons-data (6.13.0-1 Debian:13.8/stable [all])
+Conf libkf6coreaddons6 (6.13.0-1 Debian:13.8/stable [amd64])
+Conf libkf6crash6 (6.13.0-1 Debian:13.8/stable [amd64])
+Conf libkf6dbusaddons-bin (6.13.0-1 Debian:13.8/stable [amd64])
+Conf libkf6dbusaddons-data (6.13.0-1 Debian:13.8/stable [all])
+Conf libkf6dbusaddons6 (6.13.0-1 Debian:13.8/stable [amd64])
+Conf libkf6i18n-data (6.13.0-1 Debian:13.8/stable [all])
+Conf libkf6i18n6 (6.13.0-1 Debian:13.8/stable [amd64])
+Conf libkf6i18nqml6 (6.13.0-1 Debian:13.8/stable [amd64])
+Conf libkf6notifications-data (6.13.0-1 Debian:13.8/stable [all])
+Conf libkf6notifications6 (6.13.0-1 Debian:13.8/stable [amd64])
+Conf libkf6windowsystem-data (6.13.0-2 Debian:13.8/stable [all])
+Conf libqt6waylandclient6 (6.8.2-4 Debian:13.8/stable [amd64])
+Conf libxcb-res0 (1.17.0-2+b1 Debian:13.8/stable [amd64])
+Conf libkf6windowsystem6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkirigami-data (6.13.0-2 Debian:13.8/stable [all])
+Conf libkirigamiplatform6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkirigami6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkirigamidelegates6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkirigamidialogs6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkirigamilayouts6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkirigamiprimitives6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libkirigamiprivate6 (6.13.0-2 Debian:13.8/stable [amd64])
+Conf libpolkit-qt6-1-1 (0.200.0-4+b1 Debian:13.8/stable [amd64])
+Conf libqt6waylandcompositor6 (6.8.2-4 Debian:13.8/stable [amd64])
+Conf libqt6wlshellintegration6 (6.8.2-4 Debian:13.8/stable [amd64])
+Conf qt6-wayland (6.8.2-4 Debian:13.8/stable [amd64])
+Conf plain-store (0.3.0-1 local-deb [amd64])
+Conf qml6-module-org-kde-kirigami (6.13.0-2 Debian:13.8/stable [amd64])
+Conf polkit-kde-agent-1 (4:6.3.6-1 Debian:13.8/stable [amd64])

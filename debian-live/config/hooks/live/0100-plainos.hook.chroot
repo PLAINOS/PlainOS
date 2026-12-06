@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+# Executed exclusively inside the live-build target chroot.
+[[ -e /etc/debian_version ]]
+systemctl enable plain-boot-check.service NetworkManager.service nftables.service
+systemctl mask systemd-networkd.service systemd-networkd.socket systemd-networkd-wait-online.service
+# A real release must not ship credentials; live-config creates a transient live user.
+passwd -l root
+mkdir -p /usr/share/plainos
+printf 'base=debian\nsuite=trixie\narchitecture=%s\n' "$(dpkg --print-architecture)" > /usr/share/plainos/build-info
+dpkg-query -W -f='${binary:Package}\t${Version}\n' > /usr/share/plainos/package-manifest.tsv
+# Ensure the normal installed system uses NetworkManager for DNS too.
+# NetworkManager writes /run/NetworkManager/resolv.conf when the live session starts.

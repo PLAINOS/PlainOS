@@ -1,0 +1,17 @@
+test_engine_unchanged (test_design_system.DesignTests.test_engine_unchanged) ... ok
+test_generated_assets_are_reproducible (test_design_system.DesignTests.test_generated_assets_are_reproducible) ... ok
+test_no_local_palette_in_store_qml (test_design_system.DesignTests.test_no_local_palette_in_store_qml) ... ok
+test_palette_readability (test_design_system.DesignTests.test_palette_readability) ... ok
+test_safe_staging_idempotence_and_refusal (test_design_system.DesignTests.test_safe_staging_idempotence_and_refusal) ... ok
+test_svg_and_theme_metadata (test_design_system.DesignTests.test_svg_and_theme_metadata) ... ok
+test_symlink_staging_refused (test_design_system.DesignTests.test_symlink_staging_refused) ... ok
+test_translations_complete (test_design_system.DesignTests.test_translations_complete) ... ok
+test_desktop_entry (test_plain_store.PlainStoreSourceTests.test_desktop_entry) ... ok
+test_french_translations_complete (test_plain_store.PlainStoreSourceTests.test_french_translations_complete) ... ok
+test_native_code_has_no_shell_execution (test_plain_store.PlainStoreSourceTests.test_native_code_has_no_shell_execution) ... ok
+test_original_branding_is_valid_svg (test_plain_store.PlainStoreSourceTests.test_original_branding_is_valid_svg) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.214s
+
+OK

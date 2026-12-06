@@ -1,0 +1,7 @@
+# Runtime integration for the locally built Plain Store DEB (staged separately).
+# Only packages available in official Debian trixie/main.
+packagekit
+appstream
+flatpak
+polkit-kde-agent-1
+qt6-svg-plugins

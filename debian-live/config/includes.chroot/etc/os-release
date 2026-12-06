@@ -1,0 +1,10 @@
+NAME=PlainOS
+PRETTY_NAME="PlainOS 0.2 development (Debian 13)"
+ID=plainos
+ID_LIKE=debian
+VERSION_ID=0.2.0
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+BUILD_ID=development
+LOGO=plainos
+ANSI_COLOR="38;2;117;71;255"

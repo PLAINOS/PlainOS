@@ -1,0 +1,4 @@
+// Debian authenticates Release metadata, then verifies package checksums.
+APT::Get::AllowUnauthenticated "false";
+Acquire::AllowInsecureRepositories "false";
+Acquire::AllowDowngradeToInsecureRepositories "false";

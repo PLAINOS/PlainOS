@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.plainos.desktop",
+    "Name": "PlainOS",
+    "Name[fr]": "PlainOS",
+    "Description": "Original PlainOS midnight, violet and cyan desktop surfaces",
+    "Version": "1.0.0",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "PlainOS contributors"
+      }
+    ]
+  },
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

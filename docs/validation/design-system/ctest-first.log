@@ -1,0 +1,46 @@
+Internal ctest changing into directory: /home/user/PlainOS/build/design
+Test project /home/user/PlainOS/build/design
+    Start 1: design-settings
+1/6 Test #1: design-settings ..................   Passed    0.24 sec
+    Start 2: design-qml
+2/6 Test #2: design-qml .......................***Failed    0.14 sec
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+********* Start testing of plainos_design *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+QWARN  : plainos_design::tst_controls::compile() 
+  /home/user/PlainOS/design-system/tests/qml/tst_controls.qml produced 2 error(s):
+    /home/user/PlainOS/design-system/tests/qml/tst_controls.qml:14,53: Unexpected token `;'
+    /home/user/PlainOS/design-system/tests/qml/tst_controls.qml:14,77: Unexpected token `;'
+  Working directory: /home/user/PlainOS/build/design/design-system
+  Import paths:
+    '/home/user/PlainOS/build/design/design-system'
+    'qrc:/qt-project.org/imports'
+    'qrc:/qt/qml'
+    '/usr/lib/x86_64-linux-gnu/qt6/qml'
+  Plugin paths:
+    '.'
+
+FAIL!  : plainos_design::tst_controls::compile() Unexpected token `;'
+   Loc: [/home/user/PlainOS/design-system/tests/qml/tst_controls.qml(14)]
+Totals: 0 passed, 1 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of plainos_design *********
+
+    Start 3: design-gallery
+3/6 Test #3: design-gallery ...................   Passed    1.36 sec
+    Start 4: store-unit
+4/6 Test #4: store-unit .......................   Passed    3.37 sec
+    Start 5: store-ui-en
+5/6 Test #5: store-ui-en ......................   Passed    2.60 sec
+    Start 6: store-ui-fr
+6/6 Test #6: store-ui-fr ......................   Passed    2.50 sec
+
+83% tests passed, 1 tests failed out of 6
+
+Total Test time (real) =  10.22 sec
+
+The following tests FAILED:
+	  2 - design-qml (Failed)
+Errors while running CTest

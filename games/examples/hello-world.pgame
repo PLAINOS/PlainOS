@@ -1,0 +1,9 @@
+{
+  "format": "plain-game-v1",
+  "title": "Mon premier jeu",
+  "description": "Déplace le carré avec les flèches du clavier.",
+  "width": 640,
+  "height": 360,
+  "html": "<canvas id=\"game\" width=\"640\" height=\"360\"></canvas>",
+  "javascript": "const c=document.getElementById('game'),x=c.getContext('2d');let px=300,py=160;addEventListener('keydown',e=>{if(e.key==='ArrowLeft')px-=12;if(e.key==='ArrowRight')px+=12;if(e.key==='ArrowUp')py-=12;if(e.key==='ArrowDown')py+=12});function draw(){x.fillStyle='#10152b';x.fillRect(0,0,640,360);x.fillStyle='#8b5cf6';x.fillRect(px,py,40,40);requestAnimationFrame(draw)}draw();"
+}

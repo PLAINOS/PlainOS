@@ -1,0 +1,4 @@
+shell = "/bin/bash"
+optional_shell = "/bin/zsh"
+package_manager = "apt"
+ai_auto_open = false

@@ -1,0 +1,23 @@
+#!/bin/bash
+set -euo pipefail
+usage() { echo 'Usage: plain-driver-update check | apply'; }
+case "${1:-}" in
+  check)
+    echo 'Pilotes et firmwares fournis par Debian :'
+    apt list --upgradable 2>/dev/null | grep -Ei 'firmware|linux-image|linux-modules|mesa|xserver-xorg-video' || true
+    if command -v fwupdmgr >/dev/null 2>&1; then
+      fwupdmgr refresh
+      fwupdmgr get-updates
+    else
+      echo 'fwupd absent : vérification LVFS indisponible sur cette machine.'
+    fi
+    ;;
+  apply)
+    [[ "$EUID" == 0 ]] || { echo 'Relance avec sudo pour appliquer les mises à jour.' >&2; exit 1; }
+    echo 'Les mises à jour de firmware peuvent nécessiter un redémarrage et ne doivent pas être interrompues.'
+    read -r -p 'Après avoir lu les mises à jour proposées, continuer ? (oui/non) ' answer
+    [[ "$answer" == oui ]] || { echo 'Annulé.'; exit 0; }
+    if command -v fwupdmgr >/dev/null 2>&1; then fwupdmgr update; else echo 'fwupd absent.'; fi
+    ;;
+  *) usage; exit 2 ;;
+esac

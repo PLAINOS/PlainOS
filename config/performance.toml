@@ -1,0 +1,12 @@
+# Declarative project defaults; only documented integrations apply them.
+profile = "standard"
+# Profiles are policy targets, not an applied service optimizer yet.
+
+[profiles.lite]
+description = "Profil XFCE destiné aux machines modestes"
+animations = false
+background_services = "essential-only"
+recommendation_ram_gib = 2
+
+[profiles.standard]
+description = "Profil KDE Plasma complet"

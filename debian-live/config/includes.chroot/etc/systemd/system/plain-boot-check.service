@@ -1,0 +1,10 @@
+[Unit]
+Description=PlainOS Debian live boot validation marker
+After=systemd-user-sessions.service
+ConditionPathExists=/run/live/medium
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/plain-boot-check
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+# Use only in a disposable generated build directory, not the source profile.
+[[ -e .plainos-generated-build ]] || { echo 'Refusing to clean a non-generated directory.' >&2; exit 2; }
+lb clean noauto "$@"
+rm -f config/binary config/bootstrap config/chroot config/common config/source

@@ -1,0 +1,34 @@
+#!/bin/bash
+set -euo pipefail
+# Called by lb config; noauto prevents recursive invocation.
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architectures "${PLAINOS_ARCH:-amd64}" \
+  --binary-images iso-hybrid \
+  --archive-areas "main contrib non-free-firmware" \
+  --linux-flavours "${PLAINOS_ARCH:-amd64}" \
+  --apt apt \
+  --apt-secure true \
+  --apt-recommends false \
+  --security true \
+  --updates true \
+  --backports false \
+  --mirror-bootstrap http://deb.debian.org/debian/ \
+  --mirror-chroot http://deb.debian.org/debian/ \
+  --mirror-chroot-security http://deb.debian.org/debian-security/ \
+  --mirror-binary http://deb.debian.org/debian/ \
+  --mirror-binary-security http://deb.debian.org/debian-security/ \
+  --bootloaders "${PLAINOS_BOOTLOADERS:-syslinux grub-efi}" \
+  --uefi-secure-boot disable \
+  --debian-installer live \
+  --debian-installer-distribution trixie \
+  --memtest none \
+  --iso-application "PlainOS Debian Live" \
+  --iso-publisher "PlainOS development project" \
+  --iso-volume "PLAINOS_DEBIAN" \
+  --image-name plainos-0.2.0-dev.1 \
+  --chroot-squashfs-compression-type zstd \
+  --chroot-squashfs-compression-level 3 \
+  --bootappend-live "boot=live components username=plain hostname=plainos-live locales=fr_FR.UTF-8,en_US.UTF-8 keyboard-layouts=fr,en timezone=Europe/Paris console=tty0 console=ttyS0,115200n8" \
+  "$@"

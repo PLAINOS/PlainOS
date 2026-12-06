@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Minimal single-file Plain Game authoring and preview tool."""
+import argparse, json, pathlib, shutil, tempfile, webbrowser
+
+TEMPLATE = {
+    "format": "plain-game-v1", "title": "Mon premier jeu",
+    "description": "Modifie le JavaScript pour créer ton jeu.",
+    "width": 800, "height": 450,
+    "html": '<canvas id="game" width="800" height="450"></canvas>',
+    "javascript": "const c=document.getElementById('game'),x=c.getContext('2d');\\nfunction draw(){x.fillStyle='#10152b';x.fillRect(0,0,c.width,c.height);x.fillStyle='#8b5cf6';x.font='32px sans-serif';x.fillText('Mon jeu PlainOS',32,64);requestAnimationFrame(draw)}draw();"
+}
+
+def load(path):
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if data.get('format') != 'plain-game-v1': raise ValueError('Format .pgame non reconnu')
+    for key in ('title', 'html', 'javascript'): 
+        if not isinstance(data.get(key), str): raise ValueError(f'Champ invalide : {key}')
+    w, h = int(data.get('width', 800)), int(data.get('height', 450))
+    if not (160 <= w <= 3840 and 120 <= h <= 2160): raise ValueError('Dimensions hors limites')
+    return data, w, h
+
+def render(data, w, h):
+    # The game runs as local HTML in the browser sandbox; no shell execution.
+    title = data["title"].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    description = data.get("description", "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return ("<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" + title +
+            "</title><style>body{margin:0;background:#090d1d;color:#fff;font:16px sans-serif;display:grid;place-items:center;min-height:100vh}main{max-width:96vw}canvas{max-width:100%;height:auto;border-radius:12px;box-shadow:0 12px 48px #0009}h1{font-size:20px}</style><main><h1>" + title + "</h1><p>" + description + "</p>" + data["html"] + "<script>\n" + data["javascript"] + "\n</script></main></html>")
+
+def main():
+    p=argparse.ArgumentParser(prog='plain-game', description='Créer des petits jeux dans un fichier .pgame')
+    sub=p.add_subparsers(dest='cmd', required=True)
+    n=sub.add_parser('new'); n.add_argument('file', type=pathlib.Path)
+    r=sub.add_parser('run'); r.add_argument('file', type=pathlib.Path)
+    e=sub.add_parser('export'); e.add_argument('file', type=pathlib.Path); e.add_argument('--output', type=pathlib.Path)
+    a=p.parse_args()
+    if a.cmd=='new':
+        if a.file.suffix != '.pgame': p.error('Le fichier doit avoir l’extension .pgame')
+        if a.file.exists(): p.error('Le fichier existe déjà')
+        a.file.write_text(json.dumps(TEMPLATE, ensure_ascii=False, indent=2)+'\n', encoding='utf-8'); print(f'Créé : {a.file}'); return
+    try: data,w,h=load(a.file)
+    except (OSError, ValueError, json.JSONDecodeError) as ex: p.error(str(ex))
+    html=render(data,w,h)
+    if a.cmd=='export':
+        out=a.output or a.file.with_suffix('.html'); out.write_text(html, encoding='utf-8'); print(f'Exporté : {out}'); return
+    with tempfile.NamedTemporaryFile('w', suffix='.html', encoding='utf-8', delete=False) as f: f.write(html); target=pathlib.Path(f.name)
+    if not webbrowser.open(target.as_uri()): print(f'Ouvre ce fichier dans ton navigateur : {target}')
+    else: print(f'Jeu lancé : {data["title"]}')
+if __name__=='__main__': main()

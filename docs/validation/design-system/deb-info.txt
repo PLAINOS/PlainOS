@@ -1,0 +1,15 @@
+ new Debian package, version 2.0.
+ size 263826 bytes: control archive=1036 bytes.
+     899 bytes,    11 lines      control
+    1187 bytes,    14 lines      md5sums
+ Architecture: amd64
+ Depends: apt, dpkg, packagekit, appstream, flatpak (>= 1.16), polkitd, qt6-qpa-plugins, qt6-wayland, qt6-svg-plugins, qml6-module-qtquick, qml6-module-qtcore, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtquick-window, qml6-module-qtqml-workerscript, qml6-module-qtquick-templates, libappstreamqt3 (>= 1.0.5), libc6 (>= 2.34), libflatpak0 (>= 1.8), libgcc-s1 (>= 3.0), libglib2.0-0t64 (>= 2.16.0), libpackagekitqt6-1 (>= 1.1.1), libqt6core6t64 (>= 6.8.2), libqt6dbus6 (>= 6.1.2), libqt6gui6 (>= 6.1.2), libqt6qml6 (>= 6.6.0), libqt6quick6 (>= 6.6.0), libqt6quickcontrols2-6 (>= 6.6.0), libstdc++6 (>= 11)
+ Description: Native Debian 13 and Flatpak application store
+ Maintainer: PlainOS contributors <maintainers@plainos.invalid>
+ Package: plain-store
+ Priority: optional
+ Recommends: polkit-kde-agent-1
+ Section: admin
+ Version: 0.3.0-1
+ Installed-Size: 748
+ 

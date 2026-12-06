@@ -1,0 +1,30 @@
+name: Build PlainOS ISO
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "desktop | lite | minimal"
+        default: desktop
+  push:
+    tags: ['v*']
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ISO in Debian 13 container
+        run: scripts/build-in-docker.sh "${{ inputs.variant || 'desktop' }}"
+      - name: Boot test in QEMU (no USB, virtual CD)
+        run: |
+          sudo apt-get update && sudo apt-get install -y qemu-system-x86
+          sudo chown -R "$USER" artifacts
+          python3 tools/boot-smoke.py artifacts/${{ inputs.variant || 'desktop' }}/amd64/PlainOS-*-AMD64.iso --timeout 600
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PlainOS-ISO
+          path: |
+            artifacts/**/*.iso
+            artifacts/**/SHA256SUMS
+            artifacts/boot.log

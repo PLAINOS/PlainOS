@@ -1,0 +1,17 @@
+/build/
+/target/
+/.cache/
+/artifacts/*.iso
+/artifacts/*.img
+*.user
+*.qm
+.env
+
+/artifacts/
+/debian-live/config/packages.chroot/*.deb
+core
+core.*
+
+# Python test/tool bytecode
+__pycache__/
+*.py[cod]

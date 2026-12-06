@@ -1,0 +1,12 @@
+[kdeglobals][General]
+ColorScheme=PlainOSDark
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
+[kdeglobals][Icons]
+Theme=plainos
+[plasmarc][Theme]
+name=org.plainos.midnight
+[Wallpaper]
+Image=PlainOS-Aurora
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze

@@ -1,0 +1,7 @@
+# Intentionally no active packages: gaming is opt-in, NEVER part of an ISO build.
+# Verified Debian trixie candidates for a future explicit opt-in workflow:
+# wine
+# wine64
+# lutris
+# Steam additionally needs a user-approved repository/multiarch policy.
+# Proton is managed through Steam or a separately verified supported provider.

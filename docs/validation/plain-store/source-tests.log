@@ -1,0 +1,9 @@
+test_desktop_entry (test_plain_store.PlainStoreSourceTests.test_desktop_entry) ... ok
+test_french_translations_complete (test_plain_store.PlainStoreSourceTests.test_french_translations_complete) ... ok
+test_native_code_has_no_shell_execution (test_plain_store.PlainStoreSourceTests.test_native_code_has_no_shell_execution) ... ok
+test_original_branding_is_valid_svg (test_plain_store.PlainStoreSourceTests.test_original_branding_is_valid_svg) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK

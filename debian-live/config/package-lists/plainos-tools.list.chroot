@@ -1,0 +1,7 @@
+# Intentionally no active packages: cybersecurity tools are installed individually.
+# Debian trixie candidates (official main), after explicit user approval:
+# nmap
+# wireshark
+# tcpdump
+# gdb
+# Never add a security-specialist distribution's repositories to Debian.

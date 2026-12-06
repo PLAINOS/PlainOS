@@ -1,0 +1,8 @@
+8e61fbcde1b8a5da32bce77b9a3ceafcf6c76a2910932cbcaa422fff1a09be5f  apps/plain-store/src/Catalog.cpp
+d20ca32ac4adf89cf47b7405bcaf229bae35fd9f7091ae4004cdb3df40e36067  apps/plain-store/src/Catalog.h
+607cb48d4402f3992998e92b16bd938b6565e749b052b13970433ffff2249af1  apps/plain-store/src/FlatpakService.cpp
+a8ae2a3d394ad28bdfbd1d1f234705dceb26d3e192bfeefc0a3ab180c174b17f  apps/plain-store/src/FlatpakService.h
+9cf5f5ca67a4d917d2bb21bc56c2572deb0b77569b9183f72f110d1927a5bb06  apps/plain-store/src/Safety.cpp
+49633a05c47fe76f2231b8b6f70eda9b9f5db8e3f9c452fc715b3da15270f525  apps/plain-store/src/Safety.h
+640017c591456ebedbdd7fc9d2dfd82d0d956513fc87589fc5cf2fe80f5208a1  apps/plain-store/src/StoreBackend.cpp
+74350df8e84f6ae7ce5474771e68c9fd5df0e4fc585ac856f1d2c1283117f888  apps/plain-store/src/StoreBackend.h

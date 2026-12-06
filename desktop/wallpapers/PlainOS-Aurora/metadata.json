@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "PlainOS-Aurora",
+    "Name": "PlainOS Aurora",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "PlainOS contributors"
+      }
+    ]
+  }
+}

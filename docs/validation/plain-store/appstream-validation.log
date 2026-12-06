@@ -1,0 +1,4 @@
+W: org.plainos.Store:~: url-homepage-missing
+I: org.plainos.Store:~: content-rating-missing
+
+? Validation failed: warnings: 1, infos: 1, pedantic: 1

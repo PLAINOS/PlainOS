@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-03",
+  "base": "Debian 13 trixie amd64",
+  "retired_from_active_tree": [
+    "build",
+    "artifacts",
+    "docs/validation",
+    "scripts/prepare-profile.sh",
+    "tools/in-arch-builder.sh"
+  ],
+  "old_validation_reused": false
+}

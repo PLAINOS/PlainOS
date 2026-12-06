@@ -1,0 +1,4 @@
+# Declarative project defaults; only documented integrations apply them.
+theme = "dark"
+accent = "#7547FF"
+reduce_motion = false

@@ -1,0 +1,19 @@
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+********* Start testing of plainos_design *********
+Config: Using QtTest library 6.8.2, Qt 6.8.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 14.2.0), debian 13
+PASS   : plainos_design::PlainOSControls::initTestCase()
+PASS   : plainos_design::PlainOSControls::test_buttonKeyboard()
+PASS   : plainos_design::PlainOSControls::test_checkbox()
+PASS   : plainos_design::PlainOSControls::test_comboboxKeyboard()
+PASS   : plainos_design::PlainOSControls::test_dialog()
+PASS   : plainos_design::PlainOSControls::test_dialogButtons()
+PASS   : plainos_design::PlainOSControls::test_menu()
+PASS   : plainos_design::PlainOSControls::test_switchMouse()
+PASS   : plainos_design::PlainOSControls::test_textInput()
+PASS   : plainos_design::PlainOSControls::test_theme()
+PASS   : plainos_design::PlainOSControls::cleanupTestCase()
+Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 14ms
+********* Finished testing of plainos_design *********

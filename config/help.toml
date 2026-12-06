@@ -1,0 +1,4 @@
+# Declarative project defaults; only documented integrations apply them.
+language = "fr"
+fallback_language = "en"
+offline_search = true

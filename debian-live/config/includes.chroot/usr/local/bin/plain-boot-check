@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+. /etc/os-release
+[[ "$ID" == plainos && "$ID_LIKE" == debian && "$VERSION_CODENAME" == trixie ]]
+[[ "$(dpkg --print-architecture)" == amd64 ]]
+[[ "$(uname -r)" == *-amd64 ]]
+# Emitted by the guest only after real systemd boot; never by the test harness.
+printf 'PLAINOS_DEBIAN_BOOT_OK version=%s kernel=%s\n' "$VERSION_ID" "$(uname -r)" > /dev/ttyS0

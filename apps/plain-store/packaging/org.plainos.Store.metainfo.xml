@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+ <id>org.plainos.Store</id>
+ <metadata_license>CC0-1.0</metadata_license>
+ <project_license>MIT</project_license>
+ <name>Plain Store</name>
+ <summary>Discover and manage Debian and Flatpak applications</summary>
+ <summary xml:lang="fr">Découvrir et gérer les applications Debian et Flatpak</summary>
+ <description><p>A native Qt application for Debian 13. Review package-manager transaction plans before authorizing installations, removals or updates.</p></description>
+ <developer id="org.plainos"><name>PlainOS contributors</name></developer>
+ <launchable type="desktop-id">org.plainos.Store.desktop</launchable>
+ <pkgname>plain-store</pkgname>
+ <provides><binary>plain-store</binary></provides>
+ <categories><category>System</category><category>PackageManager</category></categories>
+ <releases><release version="0.3.0" date="2026-12-03" type="development"/><release version="0.2.0" date="2026-12-03" type="development"/></releases>
+</component>

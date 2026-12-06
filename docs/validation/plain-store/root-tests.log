@@ -1,0 +1,46 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/plain_core-13785543e3d98f4c)
+
+running 6 tests
+test tests::malformed_mem ... ok
+test tests::json_escaping ... ok
+test tests::missing_mem ... ok
+test tests::parses_mem ... ok
+test tests::parses_os ... ok
+test tests::unknown_os ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/plain_system-b575553bc0abf2eb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests plain_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Internal ctest changing into directory: /home/user/PlainOS/build/native
+Test project /home/user/PlainOS/build/native
+    Start 1: store-unit
+1/3 Test #1: store-unit .......................   Passed    3.45 sec
+    Start 2: store-ui-en
+2/3 Test #2: store-ui-en ......................   Passed    2.65 sec
+    Start 3: store-ui-fr
+3/3 Test #3: store-ui-fr ......................   Passed    2.50 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   8.60 sec
+test_desktop_entry (test_plain_store.PlainStoreSourceTests.test_desktop_entry) ... ok
+test_french_translations_complete (test_plain_store.PlainStoreSourceTests.test_french_translations_complete) ... ok
+test_native_code_has_no_shell_execution (test_plain_store.PlainStoreSourceTests.test_native_code_has_no_shell_execution) ... ok
+test_original_branding_is_valid_svg (test_plain_store.PlainStoreSourceTests.test_original_branding_is_valid_svg) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK

@@ -1,0 +1,17 @@
+[Icon Theme]
+Name=PlainOS
+Comment=Original PlainOS geometric icons with Breeze fallback
+Inherits=breeze,hicolor
+Directories=scalable/apps,scalable/places
+[scalable/apps]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Applications
+[scalable/places]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=512
+Context=Places

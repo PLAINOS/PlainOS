@@ -1,0 +1,8 @@
+# PlainOS defaults for fresh live/image accounts only. Not copied to existing users.
+[General]
+ColorScheme=PlainOSDark
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
+[KDE]
+LookAndFeelPackage=org.plainos.desktop
+[Icons]
+Theme=plainos

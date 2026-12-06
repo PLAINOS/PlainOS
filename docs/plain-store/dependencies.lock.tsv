@@ -1,0 +1,16 @@
+appstream	1.0.5-1
+apt	3.0.4
+cmake	3.31.6-2
+dpkg	1.22.22
+dpkg-dev	1.22.22
+flatpak	1.16.6-1~deb13u4
+g++	4:14.2.0-1
+libappstreamqt-dev:amd64	1.0.5-1
+libapt-pkg7.0:amd64	3.0.4
+libflatpak-dev:amd64	1.16.6-1~deb13u4
+libpackagekitqt6-dev	1.1.2-1+b1
+ninja-build	1.12.1-1
+packagekit	1.3.1-1+deb13u1
+qt6-base-dev:amd64	6.8.2+dfsg-9+deb13u2
+qt6-declarative-dev:amd64	6.8.2+dfsg-7
+qt6-tools-dev:amd64	6.8.2-5

@@ -1,0 +1,370 @@
+[0/2] Re-checking globbed directories...
+[1/106] Copying plainos-design qml sources into build dir
+[2/106] Copying plainos-design qml resources into build dir
+[3/106] Automatic MOC for target plainos-design
+[4/106] Running AUTOMOC file extraction for target plainos-design
+[5/106] Running moc --collect-json for target plainos-design
+[6/106] Automatic QML type registration for target plainos-design
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[7/106] Running rcc for resource qmake_PlainOS_Design
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[8/106] Automatic MOC for target plainos-designplugin
+[9/106] Generating .rcc/qmlcache/plainos-design_qmlcache_loader.cpp
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[10/106] Generating .rcc/qmlcache/plainos-design_Window_qml.cpp, .rcc/qmlcache/plainos-design_Window_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[11/106] Generating .rcc/qmlcache/plainos-design_Theme_qml.cpp, .rcc/qmlcache/plainos-design_Theme_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[12/106] Generating .rcc/qmlcache/plainos-design_Card_qml.cpp, .rcc/qmlcache/plainos-design_Card_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[13/106] Generating .rcc/qmlcache/plainos-design_Surface_qml.cpp, .rcc/qmlcache/plainos-design_Surface_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[14/106] Generating .rcc/qmlcache/plainos-design_Button_qml.cpp, .rcc/qmlcache/plainos-design_Button_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[15/106] Generating .rcc/qmlcache/plainos-design_NavigationItem_qml.cpp, .rcc/qmlcache/plainos-design_NavigationItem_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[16/106] Generating .rcc/qmlcache/plainos-design_Icon_qml.cpp, .rcc/qmlcache/plainos-design_Icon_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[17/106] Generating .rcc/qmlcache/plainos-design_TextField_qml.cpp, .rcc/qmlcache/plainos-design_TextField_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[18/106] Generating .rcc/qmlcache/plainos-design_SearchField_qml.cpp, .rcc/qmlcache/plainos-design_SearchField_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[19/106] Generating .rcc/qmlcache/plainos-design_TextArea_qml.cpp, .rcc/qmlcache/plainos-design_TextArea_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[20/106] Generating .rcc/qmlcache/plainos-design_Switch_qml.cpp, .rcc/qmlcache/plainos-design_Switch_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[21/106] Generating .rcc/qmlcache/plainos-design_CheckBox_qml.cpp, .rcc/qmlcache/plainos-design_CheckBox_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[22/106] Generating .rcc/qmlcache/plainos-design_Menu_qml.cpp, .rcc/qmlcache/plainos-design_Menu_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[23/106] Generating .rcc/qmlcache/plainos-design_ComboBox_qml.cpp, .rcc/qmlcache/plainos-design_ComboBox_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[24/106] Generating .rcc/qmlcache/plainos-design_MenuItem_qml.cpp, .rcc/qmlcache/plainos-design_MenuItem_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[25/106] Generating .rcc/qmlcache/plainos-design_MenuSeparator_qml.cpp, .rcc/qmlcache/plainos-design_MenuSeparator_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[26/106] Generating .rcc/qmlcache/plainos-design_ProgressBar_qml.cpp, .rcc/qmlcache/plainos-design_ProgressBar_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[27/106] Generating .rcc/qmlcache/plainos-design_Dialog_qml.cpp, .rcc/qmlcache/plainos-design_Dialog_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[28/106] Running rcc for resource plainos-design_raw_qml_0
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[29/106] Automatic MOC for target plainos-designplugin_init
+[30/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/plainos-design_autogen/mocs_compilation.cpp.o
+[31/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.qt/rcc/qrc_qmake_PlainOS_Design.cpp.o
+[32/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/plainos-design_qmltyperegistrations.cpp.o
+[33/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/AppearanceController.cpp.o
+[34/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_qmlcache_loader.cpp.o
+[35/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Window_qml.cpp.o
+[36/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Theme_qml.cpp.o
+[37/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Surface_qml.cpp.o
+[38/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Card_qml.cpp.o
+[39/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Button_qml.cpp.o
+[40/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_NavigationItem_qml.cpp.o
+[41/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Icon_qml.cpp.o
+[42/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_TextField_qml.cpp.o
+[43/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_SearchField_qml.cpp.o
+[44/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_TextArea_qml.cpp.o
+[45/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Switch_qml.cpp.o
+[46/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_CheckBox_qml.cpp.o
+[47/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_ComboBox_qml.cpp.o
+[48/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Menu_qml.cpp.o
+[49/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_MenuItem_qml.cpp.o
+[50/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_MenuSeparator_qml.cpp.o
+[51/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Dialog_qml.cpp.o
+[52/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.qt/rcc/qrc_plainos-design_raw_qml_0.cpp.o
+[53/106] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_ProgressBar_qml.cpp.o
+[54/106] Linking CXX static library design-system/libplainos-design.a
+[55/106] Building CXX object design-system/CMakeFiles/plainos-design_resources_1.dir/.qt/rcc/qrc_qmake_PlainOS_Design_init.cpp.o
+[56/106] Building CXX object design-system/CMakeFiles/plainos-design_resources_2.dir/.qt/rcc/qrc_plainos-design_raw_qml_0_init.cpp.o
+[57/106] Building CXX object design-system/CMakeFiles/plainos-designplugin.dir/plainos-designplugin_autogen/mocs_compilation.cpp.o
+[58/106] Automatic MOC for target plain-store-engine
+[59/106] Running AUTOMOC file extraction for target plainos-designplugin_init
+[60/106] Building CXX object design-system/CMakeFiles/plainos-designplugin.dir/plainos-designplugin_PlainOSDesignPlugin.cpp.o
+[61/106] Building CXX object apps/plain-store/CMakeFiles/plain-store-engine.dir/plain-store-engine_autogen/mocs_compilation.cpp.o
+[62/106] Building CXX object apps/plain-store/CMakeFiles/plain-store-engine.dir/src/FlatpakService.cpp.o
+[63/106] Building CXX object apps/plain-store/CMakeFiles/plain-store-engine.dir/src/Catalog.cpp.o
+[64/106] Building CXX object apps/plain-store/CMakeFiles/plain-store-engine.dir/src/Safety.cpp.o
+[65/106] Linking CXX static library design-system/libplainos-designplugin.a
+[66/106] Running moc --collect-json for target plainos-designplugin_init
+[67/106] Building CXX object design-system/CMakeFiles/plainos-designplugin_init.dir/plainos-designplugin_init_autogen/mocs_compilation.cpp.o
+[68/106] Building CXX object design-system/CMakeFiles/plainos-designplugin_init.dir/plainos_designplugin_init.cpp.o
+[69/106] Automatic MOC for target plain-design-gallery
+[70/106] Generating design_fr.qm
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Updating '/home/user/PlainOS/build/design/design-system/design_fr.qm'...
+    Generated 23 translation(s) (23 finished and 0 unfinished)
+[71/106] Generating design_fr.qm
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Updating '/home/user/PlainOS/build/design/apps/plain-store/design_fr.qm'...
+    Generated 23 translation(s) (23 finished and 0 unfinished)
+[72/106] Generating plain-store_fr.qm
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+Updating '/home/user/PlainOS/build/design/apps/plain-store/plain-store_fr.qm'...
+    Generated 162 translation(s) (162 finished and 0 unfinished)
+[73/106] Automatic MOC for target design-settings-tests
+[74/106] Automatic MOC for target design-qml-tests
+[75/106] Running rcc for resource gallery-ui
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[76/106] Running rcc for resource plain-design-gallery_translations
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[77/106] Building CXX object design-system/CMakeFiles/plain-design-gallery.dir/plain-design-gallery_autogen/mocs_compilation.cpp.o
+[78/106] Building CXX object apps/plain-store/CMakeFiles/plain-store-engine.dir/src/StoreBackend.cpp.o
+[79/106] Linking CXX static library apps/plain-store/libplain-store-engine.a
+[80/106] Automatic MOC for target plain-store
+[81/106] Automatic MOC for target store-tests
+[82/106] Automatic MOC for target store-integration
+[83/106] Running rcc for resource store-ui
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[84/106] Running rcc for resource plain-store_translations
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[85/106] Building CXX object design-system/CMakeFiles/plain-design-gallery.dir/.qt/rcc/qrc_gallery-ui.cpp.o
+[86/106] Building CXX object design-system/CMakeFiles/plain-design-gallery.dir/.qt/rcc/qrc_plain-design-gallery_translations.cpp.o
+[87/106] Building CXX object design-system/CMakeFiles/design-settings-tests.dir/design-settings-tests_autogen/mocs_compilation.cpp.o
+[88/106] Building CXX object design-system/CMakeFiles/plain-design-gallery.dir/gallery/main.cpp.o
+[89/106] Building CXX object design-system/CMakeFiles/design-qml-tests.dir/design-qml-tests_autogen/mocs_compilation.cpp.o
+[90/106] Building CXX object design-system/CMakeFiles/design-qml-tests.dir/tests/QuickTests.cpp.o
+[91/106] Building CXX object apps/plain-store/CMakeFiles/plain-store.dir/plain-store_autogen/mocs_compilation.cpp.o
+[92/106] Building CXX object design-system/CMakeFiles/design-settings-tests.dir/tests/AppearanceTests.cpp.o
+[93/106] Building CXX object apps/plain-store/CMakeFiles/plain-store.dir/.qt/rcc/qrc_store-ui.cpp.o
+[94/106] Building CXX object apps/plain-store/CMakeFiles/plain-store.dir/.qt/rcc/qrc_plain-store_translations.cpp.o
+[95/106] Building CXX object apps/plain-store/CMakeFiles/store-tests.dir/store-tests_autogen/mocs_compilation.cpp.o
+[96/106] Building CXX object apps/plain-store/CMakeFiles/plain-store.dir/src/main.cpp.o
+[97/106] Building CXX object apps/plain-store/CMakeFiles/store-integration.dir/store-integration_autogen/mocs_compilation.cpp.o
+[98/106] Building CXX object apps/plain-store/CMakeFiles/store-tests.dir/tests/StoreTests.cpp.o
+[99/106] Building CXX object apps/plain-store/CMakeFiles/store-integration.dir/tests/Integration.cpp.o
+[100/106] Linking CXX executable design-system/design-settings-tests
+[101/106] Linking CXX executable design-system/plain-design-gallery
+[102/106] Linking CXX executable design-system/design-qml-tests
+[103/106] Linking CXX executable apps/plain-store/store-tests
+[104/106] Linking CXX executable apps/plain-store/plain-store
+[105/106] Linking CXX executable apps/plain-store/store-integration
+[0/2] Re-checking globbed directories...
+[1/65] Automatic MOC for target plainos-design
+[2/64] Automatic MOC for target plainos-designplugin
+[3/63] Running AUTOMOC file extraction for target plainos-design
+[4/63] Running rcc for resource qmake_PlainOS_Design
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[5/63] Running moc --collect-json for target plainos-design
+[6/63] Generating .rcc/qmlcache/plainos-design_qmlcache_loader.cpp
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[7/63] Automatic MOC for target plainos-designplugin_init
+[8/62] Running AUTOMOC file extraction for target plainos-designplugin_init
+[9/61] Automatic QML type registration for target plainos-design
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[10/61] Generating .rcc/qmlcache/plainos-design_Window_qml.cpp, .rcc/qmlcache/plainos-design_Window_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[11/61] Generating .rcc/qmlcache/plainos-design_Theme_qml.cpp, .rcc/qmlcache/plainos-design_Theme_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[12/61] Generating .rcc/qmlcache/plainos-design_Surface_qml.cpp, .rcc/qmlcache/plainos-design_Surface_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[13/61] Generating .rcc/qmlcache/plainos-design_Card_qml.cpp, .rcc/qmlcache/plainos-design_Card_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[14/61] Generating .rcc/qmlcache/plainos-design_Button_qml.cpp, .rcc/qmlcache/plainos-design_Button_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[15/61] Generating .rcc/qmlcache/plainos-design_NavigationItem_qml.cpp, .rcc/qmlcache/plainos-design_NavigationItem_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[16/61] Generating .rcc/qmlcache/plainos-design_Icon_qml.cpp, .rcc/qmlcache/plainos-design_Icon_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[17/61] Generating .rcc/qmlcache/plainos-design_TextField_qml.cpp, .rcc/qmlcache/plainos-design_TextField_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[18/61] Generating .rcc/qmlcache/plainos-design_SearchField_qml.cpp, .rcc/qmlcache/plainos-design_SearchField_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[19/61] Generating .rcc/qmlcache/plainos-design_TextArea_qml.cpp, .rcc/qmlcache/plainos-design_TextArea_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[20/61] Generating .rcc/qmlcache/plainos-design_Switch_qml.cpp, .rcc/qmlcache/plainos-design_Switch_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[21/61] Generating .rcc/qmlcache/plainos-design_CheckBox_qml.cpp, .rcc/qmlcache/plainos-design_CheckBox_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[22/61] Generating .rcc/qmlcache/plainos-design_Menu_qml.cpp, .rcc/qmlcache/plainos-design_Menu_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[23/61] Generating .rcc/qmlcache/plainos-design_ComboBox_qml.cpp, .rcc/qmlcache/plainos-design_ComboBox_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[24/61] Generating .rcc/qmlcache/plainos-design_MenuItem_qml.cpp, .rcc/qmlcache/plainos-design_MenuItem_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[25/61] Generating .rcc/qmlcache/plainos-design_MenuSeparator_qml.cpp, .rcc/qmlcache/plainos-design_MenuSeparator_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[26/61] Generating .rcc/qmlcache/plainos-design_ProgressBar_qml.cpp, .rcc/qmlcache/plainos-design_ProgressBar_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[27/61] Generating .rcc/qmlcache/plainos-design_Dialog_qml.cpp, .rcc/qmlcache/plainos-design_Dialog_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+[28/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.qt/rcc/qrc_qmake_PlainOS_Design.cpp.o
+[29/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/plainos-design_qmltyperegistrations.cpp.o
+[30/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_qmlcache_loader.cpp.o
+[31/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Window_qml.cpp.o
+[32/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Theme_qml.cpp.o
+[33/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Surface_qml.cpp.o
+[34/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Card_qml.cpp.o
+[35/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Button_qml.cpp.o
+[36/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_NavigationItem_qml.cpp.o
+[37/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Icon_qml.cpp.o
+[38/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_TextField_qml.cpp.o
+[39/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_SearchField_qml.cpp.o
+[40/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_TextArea_qml.cpp.o
+[41/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Switch_qml.cpp.o
+[42/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_CheckBox_qml.cpp.o
+[43/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_ComboBox_qml.cpp.o
+[44/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Menu_qml.cpp.o
+[45/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_MenuItem_qml.cpp.o
+[46/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_MenuSeparator_qml.cpp.o
+[47/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_ProgressBar_qml.cpp.o
+[48/61] Building CXX object design-system/CMakeFiles/plainos-design.dir/.rcc/qmlcache/plainos-design_Dialog_qml.cpp.o
+[49/61] Linking CXX static library design-system/libplainos-design.a
+[50/61] Linking CXX static library design-system/PlainOS/Design/libplainos-designplugin.a
+[51/61] Automatic MOC for target design-settings-tests
+[52/60] Automatic MOC for target plain-design-gallery
+[53/59] Automatic MOC for target design-qml-tests
+[54/58] Linking CXX executable design-system/design-settings-tests
+[55/58] Linking CXX executable design-system/plain-design-gallery
+[56/58] Linking CXX executable design-system/design-qml-tests
+[57/58] Linking CXX executable apps/plain-store/plain-store

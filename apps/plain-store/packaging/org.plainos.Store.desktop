@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Plain Store
+GenericName=Software Manager
+GenericName[fr]=Gestionnaire de logiciels
+Comment=Discover and manage Debian and Flatpak applications
+Comment[fr]=Découvrir et gérer les applications Debian et Flatpak
+Exec=plain-store
+Icon=org.plainos.Store
+Terminal=false
+Categories=System;Settings;PackageManager;Qt;KDE;
+Keywords=software;applications;apt;flatpak;
+StartupNotify=true
+StartupWMClass=org.plainos.Store

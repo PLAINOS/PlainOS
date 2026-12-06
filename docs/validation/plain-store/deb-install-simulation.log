@@ -1,0 +1,26 @@
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libqt6waylandclient6 libqt6waylandcompositor6 libqt6wlshellintegration6
+  qt6-wayland
+Recommended packages:
+  polkit-kde-agent-1
+The following NEW packages will be installed:
+  libqt6waylandclient6 libqt6waylandcompositor6 libqt6wlshellintegration6
+  plain-store qt6-wayland
+0 upgraded, 5 newly installed, 0 to remove and 4 not upgraded.
+Inst libqt6waylandclient6 (6.8.2-4 Debian:13.8/stable [amd64])
+Inst libqt6waylandcompositor6 (6.8.2-4 Debian:13.8/stable [amd64])
+Inst libqt6wlshellintegration6 (6.8.2-4 Debian:13.8/stable [amd64])
+Inst qt6-wayland (6.8.2-4 Debian:13.8/stable [amd64])
+Inst plain-store (0.2.0-1 local-deb [amd64])
+Conf libqt6waylandclient6 (6.8.2-4 Debian:13.8/stable [amd64])
+Conf libqt6waylandcompositor6 (6.8.2-4 Debian:13.8/stable [amd64])
+Conf libqt6wlshellintegration6 (6.8.2-4 Debian:13.8/stable [amd64])
+Conf qt6-wayland (6.8.2-4 Debian:13.8/stable [amd64])
+Conf plain-store (0.2.0-1 local-deb [amd64])

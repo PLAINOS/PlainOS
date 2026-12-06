@@ -1,0 +1,6 @@
+[Settings]
+FallbackTheme=breeze
+[BlurBehindEffect]
+enabled=true
+[ContrastEffect]
+enabled=false

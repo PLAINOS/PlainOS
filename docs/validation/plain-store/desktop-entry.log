@@ -1,0 +1,1 @@
+apps/plain-store/packaging/org.plainos.Store.desktop: hint: value "System;Settings;PackageManager;Qt;KDE;" for key "Categories" in group "Desktop Entry" contains more than one main category; application might appear more than once in the application menu
