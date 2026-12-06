@@ -9,7 +9,7 @@ p.add_argument('--log', type=pathlib.Path, default=pathlib.Path('artifacts/boot.
 a=p.parse_args()
 if not a.iso.is_file(): p.error('ISO does not exist')
 a.log.parent.mkdir(parents=True,exist_ok=True)
-cmd=['qemu-system-x86_64','-machine','q35,accel=tcg','-m','768','-smp','2',
+cmd=['qemu-system-x86_64','-machine','q35,accel=kvm:tcg','-m','2048','-smp','2',
      '-cdrom',str(a.iso.resolve()),'-boot','d','-display','none','-serial','stdio',
      '-monitor','none','-nic','none','-no-reboot']
 if a.firmware == 'uefi':
@@ -24,7 +24,7 @@ with a.log.open('wb') as log:
             if b'PLAINOS_DEBIAN_BOOT_OK version=' in a.log.read_bytes():
                 print(f'PASS: actual {a.firmware} ISO boot; serial evidence: {a.log}');sys.exit(0)
             time.sleep(0.5)
-        print(f'FAIL: no boot marker; inspect {a.log}',file=sys.stderr);sys.exit(1)
+        tail=a.log.read_bytes()[-2500:].decode(errors='replace');print('--- last console output ---\n'+tail,file=sys.stderr);print(f'FAIL: no boot marker; inspect {a.log}',file=sys.stderr);sys.exit(1)
     finally:
         if proc.poll() is None:
             proc.terminate()

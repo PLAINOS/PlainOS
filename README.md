@@ -27,7 +27,7 @@ scripts/package-store.sh
 ```
 
 Le paquet DEB et les sources sont les livrables logiciels de cette étape. Plain Store se compile et se package nativement en amd64 ou arm64 ; le paquet d'une architecture incompatible est écarté de l'espace de construction ISO.
-La configuration `debian-live/` permet de préparer des images Live distinctes `amd64` et `arm64`. **Aucune ISO n'est fournie comme déjà construite ou validée** : les builds doivent être exécutés sur un hôte Debian 13 natif de l'architecture cible puis testés en VM ou sur matériel réel. Les autres
+La configuration `debian-live/` permet de préparer des images Live distinctes `amd64` et `arm64`. **Une ISO amd64 est construite automatiquement par GitHub Actions** (voir « Télécharger l'ISO » ci-dessous) ; elle doit être testée en VM avant tout usage. Les builds arm64 : les builds doivent être exécutés sur un hôte Debian 13 natif de l'architecture cible puis testés en VM ou sur matériel réel. Les autres
 applications PlainOS du cahier des charges restent à développer.
 
 Aucun dépôt externe, modèle IA, jeu ou composant de compatibilité Windows n'est
@@ -35,6 +35,18 @@ installé automatiquement. L'ajout de Flathub exige une autorisation explicite.
 
 Voir [INSTALL.md](INSTALL.md) pour installer le DEB, [SECURITY.md](SECURITY.md)
 pour les frontières de sécurité et [ROADMAP.md](ROADMAP.md) pour la suite.
+
+## Télécharger l'ISO
+
+**➡️ [Dernière ISO PlainOS (Releases)](https://github.com/demomomm-max/PlainOS/releases/latest)**
+
+1. Télécharge le fichier `.iso` (ou tous les `.part` puis assemble-les, voir la page de la Release).
+2. Vérifie `SHA256SUMS` (`Get-FileHash PlainOS-Desktop-AMD64.iso` sous PowerShell).
+3. VirtualBox : Nouvelle VM, Linux / Debian (64-bit), 4 Go de RAM, 128 Mo de mémoire vidéo,
+   ISO dans le lecteur optique, démarrage Optique en premier. **Aucune clé USB nécessaire.**
+
+Pour générer une nouvelle ISO : onglet **Actions > Build PlainOS ISO > Run workflow**.
+Le lien ci-dessus n'est visible par d'autres personnes que si le dépôt est public.
 
 ## Live, architectures et création de jeux
 

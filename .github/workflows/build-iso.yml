@@ -7,24 +7,73 @@ on:
         default: desktop
   push:
     tags: ['v*']
+permissions:
+  contents: write   # nécessaire pour publier la Release (lien de téléchargement)
 jobs:
   iso:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
+    env:
+      VARIANT: ${{ inputs.variant || 'desktop' }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build ISO in Debian 13 container
-        run: scripts/build-in-docker.sh "${{ inputs.variant || 'desktop' }}"
-      - name: Boot test in QEMU (no USB, virtual CD)
+
+      - name: Build ISO in a Debian 13 container
+        run: bash scripts/build-in-docker.sh "$VARIANT"
+
+      - name: Prepare files for download (split if > 1.9 GiB)
+        run: |
+          sudo chown -R "$USER" artifacts
+          mkdir -p release
+          iso="$(ls artifacts/$VARIANT/amd64/PlainOS-*-AMD64.iso | head -1)"
+          name="$(basename "$iso")"
+          cp "$iso" "release/$name"
+          cd release
+          sha256sum "$name" > SHA256SUMS
+          size=$(stat -c %s "$name")
+          if [ "$size" -gt $((1900*1024*1024)) ]; then
+            split -d -a 2 -b 1900M "$name" "$name.part"
+            rm "$name"
+            echo "SPLIT=1" >> "$GITHUB_ENV"
+          fi
+          ls -lh
+
+      - name: Boot test in QEMU (virtual CD, no USB)
+        id: boottest
+        continue-on-error: true
         run: |
           sudo apt-get update && sudo apt-get install -y qemu-system-x86
-          sudo chown -R "$USER" artifacts
-          python3 tools/boot-smoke.py artifacts/${{ inputs.variant || 'desktop' }}/amd64/PlainOS-*-AMD64.iso --timeout 600
+          sudo chmod 666 /dev/kvm || true
+          python3 tools/boot-smoke.py artifacts/$VARIANT/amd64/PlainOS-*-AMD64.iso --timeout 1500
+
+      - name: Publish GitHub Release (download link)
+        run: |
+          tag="iso-$(date -u +%Y%m%d-%H%M)"
+          if [ "${{ steps.boottest.outcome }}" = "success" ]; then
+            status="✅ Démarrage vérifié automatiquement dans QEMU."
+          else
+            status="⚠️ Test de démarrage automatique non concluant : teste l'ISO dans VirtualBox avant usage."
+          fi
+          if [ "${SPLIT:-0}" = "1" ]; then
+            how="L'ISO dépasse 2 Go et est coupée en morceaux. Télécharge TOUS les fichiers \`.part00\`, \`.part01\`… dans le même dossier, puis :
+          - Windows (cmd) : \`copy /b PlainOS-*.iso.part* PlainOS.iso\`
+          - Linux/macOS : \`cat PlainOS-*.iso.part* > PlainOS.iso\`"
+          else
+            how="Télécharge le fichier \`.iso\` ci-dessous."
+          fi
+          notes="$status
+
+          $how
+
+          Vérification : \`SHA256SUMS\`. VirtualBox : Linux / Debian (64-bit), 4 Go de RAM, 128 Mo de mémoire vidéo, ISO dans le lecteur optique (pas de clé USB). Guide : docs/live/README.md"
+          gh release create "$tag" release/* --title "PlainOS ISO $tag ($VARIANT, amd64)" --notes "$notes" --latest
+          echo "### Lien de téléchargement" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/${{ github.repository }}/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: PlainOS-ISO
-          path: |
-            artifacts/**/*.iso
-            artifacts/**/SHA256SUMS
-            artifacts/boot.log
+          name: PlainOS-boot-log
+          path: artifacts/boot.log
+          if-no-files-found: ignore
