@@ -29,10 +29,16 @@ if [[ ! -e "$work/.plainos-generated-build" ]]; then
         "$root/scripts/stage-desktop.sh" --target "$work/config/includes.chroot"
         install -Dm644 "$root/desktop/session/kdeglobals" "$work/config/includes.chroot/etc/xdg/kdeglobals"
         install -Dm644 "$root/desktop/session/plasmarc" "$work/config/includes.chroot/etc/xdg/plasmarc"
+        install -Dm755 "$root/scripts/plain-setup" "$work/config/includes.chroot/usr/local/bin/plain-setup"
+        install -Dm755 "$root/scripts/plain-desktop-shortcuts" "$work/config/includes.chroot/usr/local/bin/plain-desktop-shortcuts"
+        install -Dm755 "$root/scripts/plain-gaming" "$work/config/includes.chroot/usr/local/bin/plain-gaming"
+        install -Dm644 "$root/debian-live/config/includes.chroot/etc/xdg/autostart/plain-welcome.desktop" "$work/config/includes.chroot/etc/xdg/autostart/plain-welcome.desktop"
+        install -Dm644 "$root/debian-live/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop" "$work/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop"
+        install -Dm644 "$root/desktop/sddm/plainos/Main.qml" "$work/config/includes.chroot/usr/share/sddm/themes/plainos/Main.qml"
+        install -Dm644 "$root/desktop/sddm/plainos/theme.conf" "$work/config/includes.chroot/usr/share/sddm/themes/plainos/theme.conf"
     fi
     install -Dm755 "$root/scripts/plain-game" "$work/config/includes.chroot/usr/local/bin/plain-game"
     install -Dm755 "$root/scripts/plain-driver-update" "$work/config/includes.chroot/usr/local/bin/plain-driver-update"
-    sed -i "s/^linux-image-amd64$/linux-image-$arch/" "$work/config/package-lists/plainos-base.list.chroot"
 fi
 
 # Never feed a DEB for the wrong CPU architecture into live-build.
@@ -57,7 +63,6 @@ done
 find "$work" -maxdepth 1 -type f -name '*.packages' -exec cp {} "$root/artifacts/$variant/$arch/" \;
 [[ -f "$work/chroot/usr/share/plainos/package-manifest.tsv" ]] || { echo 'Package manifest missing from live chroot.' >&2; exit 1; }
 cp "$work/chroot/usr/share/plainos/package-manifest.tsv" "$root/artifacts/$variant/$arch/image-packages.tsv"
-# Stable, predictable name matching the documentation: PlainOS-<Variant>-<ARCH>.iso
 for iso in "$root/artifacts/$variant/$arch"/*.iso; do
     pretty="PlainOS-${variant^}-${arch^^}.iso"
     [[ "$(basename "$iso")" == "$pretty" ]] || mv -f "$iso" "$root/artifacts/$variant/$arch/$pretty"

@@ -8,6 +8,12 @@ ca-certificates
 debian-archive-keyring
 firmware-linux-free
 firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-misc-nonfree
 fwupd
 locales
 sudo
@@ -16,13 +22,15 @@ zsh
 apt
 dpkg
 network-manager
+wpasupplicant
+rfkill
 iproute2
 nftables
 pciutils
 usbutils
 less
 nano
-
 python3
+xdg-user-dirs
 
 # Driver / firmware check helpers
