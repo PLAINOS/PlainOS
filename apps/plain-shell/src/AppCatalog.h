@@ -5,6 +5,7 @@
 
 #include <QAbstractListModel>
 #include <QStringList>
+#include <QVariantMap>
 
 namespace plainshell {
 
@@ -36,6 +37,8 @@ public:
     int count() const;
     const DesktopEntry *entry(int row) const;
     Q_INVOKABLE int indexForId(const QString &id) const;
+    // { appId, name, icon, comment } pour la ligne donnée, ou une map vide.
+    Q_INVOKABLE QVariantMap entryAt(int row) const;
     Q_INVOKABLE bool launch(int row);
     Q_INVOKABLE void reload();
 

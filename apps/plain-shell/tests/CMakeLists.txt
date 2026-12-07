@@ -21,3 +21,4 @@ add_test(NAME tst_notifications_dbus
          COMMAND dbus-run-session -- $<TARGET_FILE:tst_notifications_dbus>)
 set_tests_properties(tst_notifications_dbus PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+

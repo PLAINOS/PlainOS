@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "name": "Liquid Glass",
+  "reference": "Plain Shell — surfaces translucides avec flou, reflet spéculaire et bordure lumineuse. Couleurs de base issues de tokens.json.",
+  "dark": {
+    "glassTint": "#1B2039",
+    "glassTintOpacity": 0.58,
+    "highlight": "#FFFFFF",
+    "highlightOpacity": 0.20,
+    "border": "#FFFFFF",
+    "borderOpacity": 0.18,
+    "shadow": "#000000",
+    "shadowOpacity": 0.35,
+    "text": "#F5F6FF",
+    "muted": "#A7ADC5",
+    "background": "#090B18"
+  },
+  "light": {
+    "glassTint": "#FFFFFF",
+    "glassTintOpacity": 0.62,
+    "highlight": "#FFFFFF",
+    "highlightOpacity": 0.70,
+    "border": "#FFFFFF",
+    "borderOpacity": 0.65,
+    "shadow": "#1B2450",
+    "shadowOpacity": 0.18,
+    "text": "#151C35",
+    "muted": "#58627C",
+    "background": "#F1F3FA"
+  },
+  "shared": {
+    "primaryStart": "#7547FF",
+    "primaryEnd": "#3D43C9",
+    "cyan": "#39C9FF",
+    "radiusSmall": 12,
+    "radiusMedium": 18,
+    "radiusLarge": 28,
+    "motionFastMs": 180,
+    "motionBaseMs": 260,
+    "motionSlowMs": 420,
+    "dockHeight": 76,
+    "dockIconSize": 52,
+    "dockMaxScale": 1.45,
+    "blurStrength": 0.8
+  }
+}

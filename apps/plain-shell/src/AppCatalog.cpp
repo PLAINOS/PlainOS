@@ -118,6 +118,19 @@ int AppCatalog::indexForId(const QString &id) const
     return -1;
 }
 
+QVariantMap AppCatalog::entryAt(int row) const
+{
+    const DesktopEntry *e = entry(row);
+    if (!e)
+        return {};
+    return {
+        {QStringLiteral("appId"), e->id},
+        {QStringLiteral("name"), e->name},
+        {QStringLiteral("icon"), e->icon},
+        {QStringLiteral("comment"), e->comment},
+    };
+}
+
 bool AppCatalog::launch(int row)
 {
     const DesktopEntry *e = entry(row);

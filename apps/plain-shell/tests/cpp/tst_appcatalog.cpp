@@ -114,6 +114,20 @@ private slots:
         QCOMPARE(model.rowCount(), 2);
     }
 
+    void entryAtExposesSummary()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        writeFile(tmp.filePath(QStringLiteral("dolphin.desktop")),
+                  QStringLiteral("[Desktop Entry]\nType=Application\nName=Dolphin\nIcon=system-file-manager\nExec=dolphin\n"));
+        AppCatalog catalog({tmp.path()}, context());
+        const QVariantMap e = catalog.entryAt(0);
+        QCOMPARE(e.value(QStringLiteral("appId")).toString(), QStringLiteral("dolphin.desktop"));
+        QCOMPARE(e.value(QStringLiteral("name")).toString(), QStringLiteral("Dolphin"));
+        QCOMPARE(e.value(QStringLiteral("icon")).toString(), QStringLiteral("system-file-manager"));
+        QVERIFY(catalog.entryAt(9).isEmpty());
+    }
+
     void foldRemovesDiacritics()
     {
         QCOMPARE(text::fold(QStringLiteral("Éléphant Ça")), QStringLiteral("elephant ca"));
