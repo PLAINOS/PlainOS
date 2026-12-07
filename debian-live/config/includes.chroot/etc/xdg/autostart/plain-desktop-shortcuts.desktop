@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=PlainOS Desktop Shortcuts
+Name[fr]=Raccourcis du bureau PlainOS
+Comment=Create desktop launchers for installed applications
+Comment[fr]=Crée des raccourcis sur le Bureau pour les applications installées
+Exec=/usr/local/bin/plain-desktop-shortcuts --watch
+Icon=preferences-desktop-icons
+Terminal=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-GNOME-Autostart-enabled=true

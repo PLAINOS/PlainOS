@@ -29,6 +29,9 @@ if [[ ! -e "$work/.plainos-generated-build" ]]; then
         "$root/scripts/stage-desktop.sh" --target "$work/config/includes.chroot"
         install -Dm644 "$root/desktop/session/kdeglobals" "$work/config/includes.chroot/etc/xdg/kdeglobals"
         install -Dm644 "$root/desktop/session/plasmarc" "$work/config/includes.chroot/etc/xdg/plasmarc"
+        # Raccourcis automatiques : copies des lanceurs installés sur le Bureau (variante desktop uniquement).
+        install -Dm755 "$root/scripts/plain-desktop-shortcuts" "$work/config/includes.chroot/usr/local/bin/plain-desktop-shortcuts"
+        install -Dm644 "$root/debian-live/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop" "$work/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop"
     fi
     install -Dm755 "$root/scripts/plain-game" "$work/config/includes.chroot/usr/local/bin/plain-game"
     install -Dm755 "$root/scripts/plain-driver-update" "$work/config/includes.chroot/usr/local/bin/plain-driver-update"
