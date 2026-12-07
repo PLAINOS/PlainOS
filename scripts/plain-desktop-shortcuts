@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Create desktop copies of newly installed application launchers.
+
+Only .desktop files already exported by trusted package managers are copied.
+The script never executes launcher contents and never overwrites user files.
+"""
+from __future__ import annotations
+import configparser
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+HOME = Path.home()
+APP_DIRS = [
+    Path("/usr/share/applications"),
+    Path("/usr/local/share/applications"),
+    HOME / ".local/share/applications",
+    Path("/var/lib/flatpak/exports/share/applications"),
+    HOME / ".local/share/flatpak/exports/share/applications",
+]
+EXCLUDED = {"plain-setup.desktop", "plain-desktop-shortcuts.desktop"}
+
+def desktop_dir() -> Path:
+    try:
+        result = subprocess.run(["xdg-user-dir", "DESKTOP"], check=True, text=True,
+                                capture_output=True, timeout=3)
+        candidate = Path(result.stdout.strip()).expanduser()
+        if candidate.is_absolute():
+            return candidate
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return HOME / "Desktop"
+
+def is_launcher(path: Path) -> bool:
+    if path.name in EXCLUDED or not path.is_file() or path.is_symlink():
+        return False
+    parser = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        parser.read(path, encoding="utf-8")
+        entry = parser["Desktop Entry"]
+        return (entry.get("Type", "Application") == "Application"
+                and bool(entry.get("Exec", "").strip())
+                and entry.get("NoDisplay", "false").lower() != "true"
+                and entry.get("Hidden", "false").lower() != "true")
+    except (OSError, KeyError, configparser.Error):
+        return False
+
+def sync() -> int:
+    target = desktop_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    created = 0
+    for directory in APP_DIRS:
+        if not directory.is_dir():
+            continue
+        try:
+            candidates = sorted(directory.glob("*.desktop"))
+        except OSError:
+            continue
+        for source in candidates:
+            if not is_launcher(source):
+                continue
+            destination = target / source.name
+            if destination.exists() or destination.is_symlink():
+                continue
+            try:
+                shutil.copy2(source, destination)
+                destination.chmod(0o755)
+                created += 1
+            except OSError:
+                continue
+    return created
+
+def main() -> int:
+    watch = "--watch" in sys.argv[1:]
+    sync()
+    if not watch:
+        return 0
+    # Poll slowly: this also catches Flatpak exports and apps installed by
+    # browsers without requiring a daemon or elevated privileges.
+    while True:
+        time.sleep(20)
+        sync()
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except KeyboardInterrupt:
+        raise SystemExit(0)
