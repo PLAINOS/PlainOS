@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# First-run helper for KDE Plasma. It delegates privileged account changes to
+# KDE's own system settings modules; it never handles or stores passwords.
+command -v kdialog >/dev/null 2>&1 || { echo "plain-setup requires kdialog (KDE Plasma)." >&2; exit 1; }
+config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/plainos"
+marker="$config_dir/welcome-complete"
+mkdir -p "$config_dir"
+
+if [[ "${1:-}" == --reset ]]; then
+  rm -f "$marker"
+fi
+if [[ -e "$marker" && "${1:-}" != --show ]]; then
+  exit 0
+fi
+
+while true; do
+  choice="$(kdialog --title "Bienvenue sur PlainOS" --menu \
+    "Configure ton bureau, tes comptes et tes applications." \
+    appearance "Personnaliser l'apparence" \
+    users "Créer ou gérer un utilisateur" \
+    wifi "Configurer le Wi-Fi" \
+    store "Découvrir Plain Store" \
+    gaming "Configurer les jeux Windows (facultatif)" \
+    done "Terminer" 2>/dev/null)" || choice=done
+  case "$choice" in
+    appearance)
+      if command -v systemsettings >/dev/null 2>&1; then systemsettings kcm_lookandfeel || systemsettings; fi
+      ;;
+    users)
+      if command -v kcmshell6 >/dev/null 2>&1 && kcmshell6 --list 2>/dev/null | grep -q 'kcm_users'; then
+        kcmshell6 kcm_users
+      elif command -v systemsettings >/dev/null 2>&1; then
+        systemsettings
+        kdialog --title "Comptes utilisateurs" --msgbox "Dans Paramètres système, ouvre la section Utilisateurs pour créer ou gérer un compte. Les changements demandant des droits administrateur seront confirmés par le système."
+      fi
+      ;;
+    wifi)
+      if command -v kcmshell6 >/dev/null 2>&1; then kcmshell6 kcm_networkmanagement || systemsettings; else systemsettings; fi
+      ;;
+    store)
+      if command -v plain-store >/dev/null 2>&1; then plain-store
+      elif command -v xdg-open >/dev/null 2>&1; then xdg-open "appstream://"
+      fi
+      ;;
+    gaming)
+      if command -v plain-gaming >/dev/null 2>&1; then plain-gaming setup
+      else kdialog --sorry "L'assistant de jeux n'est pas installé dans cette édition."; fi
+      ;;
+    done|"")
+      touch "$marker"
+      kdialog --title "PlainOS est prêt" --msgbox "Tu peux retrouver cet assistant dans le menu Applications > Configuration > PlainOS Setup."
+      exit 0
+      ;;
+  esac
+done
