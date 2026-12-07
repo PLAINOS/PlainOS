@@ -12,6 +12,11 @@ KDE Plasma/KWin et Wayland lorsque le matériel le permet sont les composants
 retenus. Leur personnalisation et leur validation dans une ISO Debian restent
 une étape distincte. Aucun faux bureau web n'est utilisé.
 
+Décision (2026-12-07) : le Plain Shell natif Qt 6 / QML (`apps/plain-shell/`)
+s'exécute comme **composant de session à côté de Plasma**. Il ne remplace pas
+KWin ni Plasma. Il fournit le dock, le lanceur, les notifications, l'assistant,
+le verrou et le splash. Voir `docs/plain-shell/SECURITY.md`.
+
 ## Application native implémentée : Plain Store
 
 - `apps/plain-store/` : module CMake autonome Qt 6.8, C++20, QML.
