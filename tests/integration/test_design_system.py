@@ -6,6 +6,12 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[2]
+
+def _build_dir():
+    # build/ is absent from a fresh clone; create it so the tests do not depend on prior builds.
+    path=ROOT/'build'
+    path.mkdir(parents=True,exist_ok=True)
+    return path
 class DesignTests(unittest.TestCase):
     def test_generated_assets_are_reproducible(self):
         paths=[ROOT/'design-system/Theme.qml', *list((ROOT/'desktop').rglob('*'))]
@@ -43,7 +49,7 @@ class DesignTests(unittest.TestCase):
             self.assertNotRegex(p.read_text(),r'#[0-9a-fA-F]{6}')
     def test_safe_staging_idempotence_and_refusal(self):
         # Script intentionally only stages inside this workspace.
-        with tempfile.TemporaryDirectory(dir=ROOT/'build') as d:
+        with tempfile.TemporaryDirectory(dir=_build_dir()) as d:
             command=[str(ROOT/'scripts/stage-desktop.sh'),'--target',d]
             subprocess.run(command,check=True,capture_output=True)
             subprocess.run(command,check=True,capture_output=True)
@@ -51,8 +57,8 @@ class DesignTests(unittest.TestCase):
             result=subprocess.run(command,capture_output=True)
             self.assertNotEqual(result.returncode,0);self.assertEqual(p.read_text(),'preserve me')
     def test_symlink_staging_refused(self):
-        with tempfile.TemporaryDirectory(dir=ROOT/'build') as d:
-            target=Path(d);(target/'usr').symlink_to(ROOT/'build',target_is_directory=True)
+        with tempfile.TemporaryDirectory(dir=_build_dir()) as d:
+            target=Path(d);(target/'usr').symlink_to(_build_dir(),target_is_directory=True)
             result=subprocess.run([str(ROOT/'scripts/stage-desktop.sh'),'--target',d],capture_output=True)
             self.assertNotEqual(result.returncode,0)
 if __name__=='__main__':unittest.main()
