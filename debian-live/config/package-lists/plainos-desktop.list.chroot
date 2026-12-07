@@ -34,3 +34,6 @@ xdg-desktop-portal-kde
 fonts-noto-core
 flatpak
 firefox-esr
+# Raccourcis automatiques (plain-desktop-shortcuts) : xdg-user-dir et gio.
+xdg-user-dirs
+libglib2.0-bin
