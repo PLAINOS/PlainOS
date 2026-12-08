@@ -20,8 +20,9 @@ if command -v plasmashell >/dev/null; then
     locale-gen
     update-locale LANG=fr_FR.UTF-8
     # Plain Store, compilé avant l'image (voir scripts/build-in-docker.sh).
+    export DEBIAN_FRONTEND=noninteractive
     for package in /opt/plainos-pkgs/*.deb; do
-        [[ -e "$package" ]] || continue
+        [[ -e "$package" ]] || { echo 'ERREUR : paquet Plain Store introuvable.' >&2; exit 1; }
         apt-get install -y --no-install-recommends "$package"
     done
     rm -rf /opt/plainos-pkgs
@@ -29,4 +30,20 @@ if command -v plasmashell >/dev/null; then
     mkdir -p /etc/flatpak/remotes.d
     python3 -c 'import urllib.request as u; data = u.urlopen("https://dl.flathub.org/repo/flathub.flatpakrepo", timeout=60).read(); open("/etc/flatpak/remotes.d/flathub.flatpakrepo", "wb").write(data)' \
         || echo 'AVERTISSEMENT : Flathub non configuré.' >&2
+    # Jeux prêts dès le départ : Steam, Wine 32 bits et pilotes 32 bits.
+    dpkg --add-architecture i386
+    apt-get update
+    apt-get install -y --no-install-recommends steam-installer wine32:i386 \
+        libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386 gamemode
+    # Une seule application « Paramètres » au lieu de deux entrées presque identiques.
+    settings=/usr/share/applications/systemsettings.desktop
+    if [[ -f "$settings" ]]; then
+        sed -i '/^Name\(\[[^]]*\]\)\?=/d; /^\[Desktop Entry\]/a Name=Paramètres' "$settings"
+    fi
+    duplicate=/usr/share/applications/kdesystemsettings.desktop
+    if [[ -f "$duplicate" ]]; then
+        sed -i '/^NoDisplay=/d; /^\[Desktop Entry\]/a NoDisplay=true' "$duplicate"
+    fi
+    # Liste des paquets de l'image, après les ajouts ci-dessus.
+    dpkg-query -W -f='${binary:Package}\t${Version}\n' > /usr/share/plainos/package-manifest.tsv
 fi

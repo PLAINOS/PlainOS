@@ -36,11 +36,11 @@ PAGES = [
      "obtient un raccourci sur le Bureau.\n\nUn double-clic ouvre aussi les fichiers .deb et .exe.",
      [("Ouvrir Plain Store", ["plain-store"]), ("Ouvrir Discover", ["plasma-discover"])]),
     ("Gaming", "Prêt à jouer",
-     "Installe Steam et la prise en charge 32 bits de Wine (connexion Internet requise).\n\n"
+     "Steam et Wine 32 bits sont déjà installés. Lancez Steam depuis le menu.\n\n"
      "Anticheats : Steam ajoute lui-même Easy Anti-Cheat et BattlEye pour les jeux dont "
      "l'éditeur a autorisé Linux. Les autres jeux protégés (Valorant, par exemple) ne "
      "fonctionneront pas, et aucun réglage ne peut le forcer.",
-     [("Activer le gaming", ["konsole", "--hold", "-e", "pkexec", "/usr/local/sbin/plain-setup-gaming"])]),
+     [("Réparer le gaming", ["konsole", "--hold", "-e", "pkexec", "/usr/local/sbin/plain-setup-gaming"])]),
     ("Personnalisation", "Tout est modifiable",
      "Thème, couleurs, icônes, fond d'écran, écran de connexion. Pour déplacer les barres et "
      "les widgets : clic droit sur le Bureau, puis mode édition.",

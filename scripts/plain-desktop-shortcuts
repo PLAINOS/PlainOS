@@ -34,7 +34,8 @@ DEFAULT_SOURCES = [
 ]
 # Entrées PlainOS internes : jamais copiées sur le Bureau.
 EXCLUDED_NAMES = {"plain-desktop-shortcuts.desktop", "plain-setup.desktop",
-                  "plain-open-exe.desktop", "plain-open-deb.desktop"}
+                  "plain-open-exe.desktop", "plain-open-deb.desktop",
+                  "kdesystemsettings.desktop", "org.kde.plasma.emojier.desktop"}
 WATCH_INTERVAL_SECONDS = 20
 
 

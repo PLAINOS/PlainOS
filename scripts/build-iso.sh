@@ -37,8 +37,8 @@ if [[ ! -e "$work/.plainos-generated-build" ]]; then
         install -Dm644 "$root/debian-live/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop" "$work/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop"
         "$root/scripts/stage-extras.sh" "$work/config/includes.chroot"
         for deb in "$root"/artifacts/plain-store_*_"$arch".deb; do
-            [[ -e "$deb" ]] || { echo 'AVERTISSEMENT : Plain Store absent (lancer scripts/package-store.sh).' >&2; continue; }
-            install -Dm644 "$deb" "$work/config/includes.chroot/opt/plainos-pkgs/$(basename "$deb")"
+            [[ -e "$deb" ]] || { echo 'Plain Store absent : lancer scripts/package-store.sh.' >&2; exit 1; }
+            install -Dm644 "$deb" "$work/config/includes.chroot_before_packages/opt/plainos-pkgs/$(basename "$deb")"
         done
     fi
     install -Dm755 "$root/scripts/plain-game" "$work/config/includes.chroot/usr/local/bin/plain-game"

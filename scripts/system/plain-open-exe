@@ -1,12 +1,42 @@
 #!/usr/bin/env bash
 # Ouvre un programme Windows (.exe / .msi) avec Wine, après confirmation.
 set -euo pipefail
-file="$(realpath -- "${1:?Usage: plain-open-exe FICHIER}")"
-kdialog --title PlainOS --warningcontinuecancel \
-  "Lancer ce programme Windows ?
+# --raccourci : lancement depuis un raccourci déjà accepté, sans nouvelle question.
+confirm=1
+if [[ "${1:-}" == --raccourci ]]; then confirm=0; shift; fi
+file="$(realpath -- "${1:?Usage: plain-open-exe [--raccourci] FICHIER}")"
+
+add_shortcut() {
+  local desktop name quoted target
+  desktop="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
+  name="$(basename -- "$file")"
+  name="${name%.*}"
+  name="${name//$'\n'/ }"
+  target="$desktop/$name (Windows).desktop"
+  [[ -e "$target" || "$file" == *$'\n'* ]] && return 0
+  # Échappement des caractères réservés de la clé Exec d'un fichier .desktop.
+  quoted="${file//\\/\\\\\\\\}"
+  quoted="${quoted//\"/\\\\\"}"
+  quoted="${quoted//\`/\\\\\`}"
+  quoted="${quoted//\$/\\\\\$}"
+  quoted="${quoted//%/%%}"
+  mkdir -p -- "$desktop"
+  printf '[Desktop Entry]\nType=Application\nName=%s\nIcon=wine\nTerminal=false\nExec=plain-open-exe --raccourci "%s"\n' \
+    "$name" "$quoted" > "$target"
+  chmod 755 -- "$target"
+}
+
+if (( confirm )); then
+  kdialog --title PlainOS --warningcontinuecancel \
+    "Lancer ce programme Windows ?
 $file
 
 N'ouvrez que des programmes dont vous connaissez la provenance." || exit 0
+  # Un .msi est un installateur : ses raccourcis sont créés par l'installation.
+  if [[ "${file,,}" != *.msi ]] && kdialog --title PlainOS --yesno "Ajouter un raccourci sur le Bureau ?"; then
+    add_shortcut
+  fi
+fi
 case "${file,,}" in
   *.msi) command=(wine msiexec /i "$file") ;;
   *) command=(wine "$file") ;;
@@ -15,6 +45,6 @@ cd -- "$(dirname -- "$file")"
 if ! "${command[@]}"; then
   hint=""
   dpkg -s wine32 >/dev/null 2>&1 || hint="
-Ce programme est peut-être en 32 bits : ouvrez « Bienvenue sur PlainOS », puis Gaming > Activer le gaming."
+Ce programme est peut-être en 32 bits : ouvrez « Bienvenue sur PlainOS », puis Gaming > Réparer le gaming."
   kdialog --title PlainOS --error "Le programme s'est arrêté avec une erreur.$hint"
 fi

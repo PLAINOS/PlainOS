@@ -33,3 +33,11 @@ entry "$target/etc/xdg/autostart/plain-welcome.desktop" $'Name=Bienvenue sur Pla
     done
 } > "$target/etc/xdg/mimeapps.list"
 printf '[Formats]\nLANG=fr_FR.UTF-8\n[Translations]\nLANGUAGE=fr\n' > "$target/etc/xdg/plasma-localerc"
+
+# Animations des fenêtres (visibles seulement avec l'accélération graphique).
+printf '[Plugins]\nwobblywindowsEnabled=true\nmagiclampEnabled=true\nsquashEnabled=false\n' > "$target/etc/xdg/kwinrc"
+# Pas d'indexation des fichiers en arrière-plan : moins de mémoire et de disque.
+printf '[Basic Settings]\nIndexing-Enabled=false\n' > "$target/etc/xdg/baloofilerc"
+# NetworkManager gère aussi les cartes déclarées par l'installateur.
+mkdir -p "$target/etc/NetworkManager/conf.d"
+printf '[ifupdown]\nmanaged=true\n' > "$target/etc/NetworkManager/conf.d/10-plainos.conf"
