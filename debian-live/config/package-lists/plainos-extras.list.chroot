@@ -29,3 +29,5 @@ kde-config-sddm
 plasma-widgets-addons
 plasma-systemmonitor
 ksystemstats
+# Création et gestion des comptes
+accountsservice
