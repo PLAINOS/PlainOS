@@ -18,6 +18,9 @@ if [[ ! -e "$work/.plainos-generated-build" ]]; then
     [[ -z "$(ls -A "$work")" ]] || { echo 'Refus de remplacer un dossier existant.' >&2; exit 2; }
     cp -a "$root/debian-live/auto" "$root/debian-live/config" "$work/"
     touch "$work/.plainos-generated-build"
+    if [[ "$variant" != desktop ]]; then
+        mv "$work/config/package-lists/plainos-extras.list.chroot" "$work/config/plainos-extras.list.disabled"
+    fi
     if [[ "$variant" == minimal ]]; then
         mv "$work/config/package-lists/plainos-desktop.list.chroot" "$work/config/plainos-desktop.list.disabled"
         mv "$work/config/package-lists/plainos-desktop-lite.list.chroot" "$work/config/plainos-desktop-lite.list.disabled"
@@ -32,6 +35,11 @@ if [[ ! -e "$work/.plainos-generated-build" ]]; then
         # Raccourcis automatiques : copies des lanceurs installés sur le Bureau (variante desktop uniquement).
         install -Dm755 "$root/scripts/plain-desktop-shortcuts" "$work/config/includes.chroot/usr/local/bin/plain-desktop-shortcuts"
         install -Dm644 "$root/debian-live/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop" "$work/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop"
+        "$root/scripts/stage-extras.sh" "$work/config/includes.chroot"
+        for deb in "$root"/artifacts/plain-store_*_"$arch".deb; do
+            [[ -e "$deb" ]] || { echo 'AVERTISSEMENT : Plain Store absent (lancer scripts/package-store.sh).' >&2; continue; }
+            install -Dm644 "$deb" "$work/config/includes.chroot/opt/plainos-pkgs/$(basename "$deb")"
+        done
     fi
     install -Dm755 "$root/scripts/plain-game" "$work/config/includes.chroot/usr/local/bin/plain-game"
     install -Dm755 "$root/scripts/plain-driver-update" "$work/config/includes.chroot/usr/local/bin/plain-driver-update"

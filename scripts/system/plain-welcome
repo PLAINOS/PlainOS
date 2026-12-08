@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Assistant de bienvenue PlainOS (premier démarrage, puis disponible dans le menu).
+
+  plain-welcome              ouvre l'assistant
+  plain-welcome --autostart  ne l'ouvre qu'à la première connexion du compte
+"""
+import os
+from pathlib import Path
+import shutil
+import sys
+
+from PyQt6.QtCore import QProcess, Qt
+from PyQt6.QtGui import QIcon
+from PyQt6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QLabel, QListWidget,
+                             QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget)
+
+MARKER = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "plainos/welcome-done"
+
+# (titre du menu, titre, texte, boutons : (libellé, commande))
+PAGES = [
+    ("Bienvenue", "Bienvenue sur PlainOS !",
+     "Votre système, votre liberté.\n\nUn environnement moderne et entièrement personnalisable.", []),
+    ("Réseau", "Wi-Fi et Bluetooth",
+     "Choisissez votre réseau Wi-Fi ou associez un appareil Bluetooth.\n\n"
+     "Dans une machine virtuelle, seule une connexion filaire apparaît, sauf si un "
+     "adaptateur USB est branché à la machine virtuelle.",
+     [("Réglages réseau", ["systemsettings", "kcm_networkmanagement"]),
+      ("Réglages Bluetooth", ["systemsettings", "kcm_bluetooth"])]),
+    ("Applications", "Installez vos applications",
+     "Plain Store regroupe les applications Debian et Flatpak. Chaque application installée "
+     "obtient un raccourci sur le Bureau.\n\nUn double-clic ouvre aussi les fichiers .deb et .exe.",
+     [("Ouvrir Plain Store", ["plain-store"]), ("Ouvrir Discover", ["plasma-discover"])]),
+    ("Gaming", "Prêt à jouer",
+     "Installe Steam et la prise en charge 32 bits de Wine (connexion Internet requise).\n\n"
+     "Anticheats : Steam ajoute lui-même Easy Anti-Cheat et BattlEye pour les jeux dont "
+     "l'éditeur a autorisé Linux. Les autres jeux protégés (Valorant, par exemple) ne "
+     "fonctionneront pas, et aucun réglage ne peut le forcer.",
+     [("Activer le gaming", ["konsole", "--hold", "-e", "pkexec", "/usr/local/sbin/plain-setup-gaming"])]),
+    ("Personnalisation", "Tout est modifiable",
+     "Thème, couleurs, icônes, fond d'écran, écran de connexion. Pour déplacer les barres et "
+     "les widgets : clic droit sur le Bureau, puis mode édition.",
+     [("Thèmes", ["systemsettings", "kcm_lookandfeel"]),
+      ("Couleurs", ["systemsettings", "kcm_colors"]),
+      ("Fond d'écran", ["systemsettings", "kcm_wallpaper"])]),
+]
+
+STYLE = """
+QWidget { background: #f4f2ff; color: #14123a; font-size: 14px; }
+QListWidget { background: #e9e5fb; border: 0; outline: 0; padding: 10px; }
+QListWidget::item { padding: 12px; border-radius: 10px; margin: 2px; }
+QListWidget::item:selected { background: #4b6bff; color: white; }
+QLabel#title { font-size: 30px; font-weight: 700; }
+QPushButton { background: #1463ff; color: white; border: 0; border-radius: 10px; padding: 11px 22px; font-weight: 600; }
+QPushButton:hover { background: #3d7dff; }
+QPushButton#secondary { background: #ddd8f6; color: #14123a; }
+"""
+
+
+class Welcome(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Bienvenue sur PlainOS")
+        self.setWindowIcon(QIcon.fromTheme("plainos"))
+        self.resize(860, 560)
+        self.menu = QListWidget()
+        self.menu.setFixedWidth(210)
+        self.stack = QStackedWidget()
+        for short, title, text, buttons in PAGES:
+            self.menu.addItem(short)
+            self.stack.addWidget(self.page(title, text, buttons))
+        self.next = QPushButton()
+        self.next.clicked.connect(self.advance)
+        right = QVBoxLayout()
+        right.setContentsMargins(36, 28, 36, 28)
+        right.addWidget(self.stack, 1)
+        right.addWidget(self.next, 0, Qt.AlignmentFlag.AlignHCenter)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.menu)
+        layout.addLayout(right, 1)
+        self.menu.currentRowChanged.connect(self.show_page)
+        self.menu.setCurrentRow(0)
+
+    def page(self, title, text, buttons):
+        page = QFrame()
+        box = QVBoxLayout(page)
+        box.addStretch()
+        logo = QLabel()
+        logo.setPixmap(QIcon.fromTheme("plainos").pixmap(96, 96))
+        heading = QLabel(title)
+        heading.setObjectName("title")
+        body = QLabel(text)
+        body.setWordWrap(True)
+        for widget in (logo, heading, body):
+            widget.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            box.addWidget(widget)
+        row = QHBoxLayout()
+        row.addStretch()
+        for label, command in buttons:
+            button = QPushButton(label)
+            button.setObjectName("secondary")
+            button.clicked.connect(lambda _=False, c=command: self.launch(c))
+            row.addWidget(button)
+        row.addStretch()
+        box.addLayout(row)
+        box.addStretch()
+        return page
+
+    def launch(self, command):
+        if not shutil.which(command[0]) or not QProcess.startDetached(command[0], command[1:])[0]:
+            QMessageBox.warning(self, "PlainOS", f"Impossible de lancer « {command[0]} ».")
+
+    def show_page(self, row):
+        self.stack.setCurrentIndex(row)
+        last = row == len(PAGES) - 1
+        self.next.setText("Terminer" if last else "Commencer  →" if row == 0 else "Suivant  →")
+
+    def advance(self):
+        row = self.menu.currentRow()
+        if row == len(PAGES) - 1:
+            self.close()
+        else:
+            self.menu.setCurrentRow(row + 1)
+
+
+def main():
+    if "--autostart" in sys.argv and MARKER.exists():
+        return 0
+    app = QApplication(sys.argv)
+    app.setStyleSheet(STYLE)
+    window = Welcome()
+    window.show()
+    MARKER.parent.mkdir(parents=True, exist_ok=True)
+    MARKER.touch()
+    return app.exec()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
