@@ -6,7 +6,7 @@ Theme=plainos
 [plasmarc][Theme]
 name=org.plainos.midnight
 [Wallpaper]
-Image=PlainOS-Aurora
+Image=PlainOS-Crepuscule
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.breeze
 theme=Breeze

@@ -11,3 +11,22 @@ printf 'base=debian\nsuite=trixie\narchitecture=%s\n' "$(dpkg --print-architectu
 dpkg-query -W -f='${binary:Package}\t${Version}\n' > /usr/share/plainos/package-manifest.tsv
 # Ensure the normal installed system uses NetworkManager for DNS too.
 # NetworkManager writes /run/NetworkManager/resolv.conf when the live session starts.
+
+# --- Variante desktop ---
+if command -v plasmashell >/dev/null; then
+    systemctl enable bluetooth.service
+    # Interface en français.
+    sed -i 's/^# *\(fr_FR.UTF-8 UTF-8\)/\1/; s/^# *\(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+    locale-gen
+    update-locale LANG=fr_FR.UTF-8
+    # Plain Store, compilé avant l'image (voir scripts/build-in-docker.sh).
+    for package in /opt/plainos-pkgs/*.deb; do
+        [[ -e "$package" ]] || continue
+        apt-get install -y --no-install-recommends "$package"
+    done
+    rm -rf /opt/plainos-pkgs
+    # Catalogue Flathub. Un échec réseau ne bloque pas la construction.
+    mkdir -p /etc/flatpak/remotes.d
+    python3 -c 'import urllib.request as u; data = u.urlopen("https://dl.flathub.org/repo/flathub.flatpakrepo", timeout=60).read(); open("/etc/flatpak/remotes.d/flathub.flatpakrepo", "wb").write(data)' \
+        || echo 'AVERTISSEMENT : Flathub non configuré.' >&2
+fi

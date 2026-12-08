@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "PlainOS-Crepuscule",
+    "Name": "PlainOS Crépuscule",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "PlainOS contributors"
+      }
+    ]
+  }
+}

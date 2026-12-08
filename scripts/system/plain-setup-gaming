@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Active Steam et Wine 32 bits. APT demande confirmation avant d'installer.
+set -euo pipefail
+[[ "$EUID" == 0 ]] || { echo 'À lancer en administrateur.' >&2; exit 1; }
+dpkg --add-architecture i386
+apt-get update
+apt-get install steam-installer wine32:i386 libgl1-mesa-dri:i386 mesa-vulkan-drivers mesa-vulkan-drivers:i386
+echo
+echo "Terminé. Lancez Steam, puis activez Proton dans Paramètres > Compatibilité."

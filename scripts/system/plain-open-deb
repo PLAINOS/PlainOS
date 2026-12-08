@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Installe un paquet .deb local avec APT, qui affiche les changements avant d'agir.
+set -euo pipefail
+file="$(realpath -- "${1:?Usage: plain-open-deb PAQUET.deb}")"
+[[ "$file" == *.deb && -f "$file" ]] || { kdialog --error "Ce fichier n'est pas un paquet .deb."; exit 1; }
+kdialog --title PlainOS --warningcontinuecancel \
+  "Installer ce paquet ?
+$file
+
+Un paquet .deb a tous les droits sur le système : n'installez que ceux d'une source sûre." || exit 0
+exec konsole --hold -e pkexec /usr/bin/apt-get install "$file"

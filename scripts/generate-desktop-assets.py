@@ -64,42 +64,52 @@ Theme=plainos
 [plasmarc][Theme]
 name=org.plainos.midnight
 [Wallpaper]
-Image=PlainOS-Aurora
+Image=PlainOS-Crepuscule
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.breeze
 theme=Breeze
 ''')
-put(look+'contents/layouts/org.kde.plasma.desktop-layout.js','''// Used ONLY when the user explicitly selects the PlainOS desktop layout.
-// Never run automatically on an existing session. No panels are removed here.
-var top = new Panel;
-top.location = "top";
-top.height = 32;
-top.lengthMode = "fill";
-top.floating = false;
-top.hiding = "none";
-var launcher = top.addWidget("org.kde.plasma.kickoff");
-launcher.currentConfigGroup = ["General"];
-launcher.writeConfig("icon", "plainos");
-top.addWidget("org.kde.plasma.panelspacer");
-top.addWidget("org.kde.plasma.systemtray");
-top.addWidget("org.kde.plasma.digitalclock");
+put(look+'contents/layouts/org.kde.plasma.desktop-layout.js','''// Disposition PlainOS : barre en bas, dock flottant au-dessus, widgets système.
+// Appliquée aux nouveaux comptes. Tout reste modifiable (clic droit > mode édition).
+var bar = new Panel;
+bar.location = "bottom";
+bar.height = 40;
+bar.lengthMode = "fill";
+bar.floating = false;
+var menu = bar.addWidget("org.kde.plasma.kickoff");
+menu.currentConfigGroup = ["General"];
+menu.writeConfig("icon", "plainos");
+bar.addWidget("org.kde.plasma.panelspacer");
+bar.addWidget("org.kde.plasma.systemtray");
+bar.addWidget("org.kde.plasma.digitalclock");
 var dock = new Panel;
 dock.location = "bottom";
-dock.height = 64;
+dock.height = 62;
 dock.alignment = "center";
 dock.lengthMode = "fit";
 dock.floating = true;
 dock.hiding = "dodgewindows";
 var tasks = dock.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
-// Only real Debian desktop entries. Store pinning remains an explicit user choice.
-tasks.writeConfig("launchers", ["applications:org.kde.dolphin.desktop", "applications:org.kde.konsole.desktop", "applications:systemsettings.desktop"]);
+tasks.writeConfig("launchers", ["applications:org.kde.dolphin.desktop", "applications:org.plainos.Store.desktop", "applications:org.kde.konsole.desktop", "applications:firefox-esr.desktop", "applications:systemsettings.desktop"]);
+var all = desktops();
+for (var i = 0; i < all.length; ++i) {
+    var d = all[i];
+    d.wallpaperPlugin = "org.kde.image";
+    d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
+    d.writeConfig("Image", "file:///usr/share/wallpapers/PlainOS-Crepuscule/");
+    var screen = screenGeometry(d.screen);
+    var x = Math.max(0, screen.width - 336);
+    d.addWidget("org.kde.plasma.systemmonitor.cpu", x, 16, 320, 176);
+    d.addWidget("org.kde.plasma.systemmonitor.memory", x, 208, 320, 176);
+}
 ''')
 # Standard freedesktop icons: explicit canonical names only, fallback for all others.
 put('desktop/icons/plainos/index.theme','''[Icon Theme]
 Name=PlainOS
 Comment=Original PlainOS geometric icons with Breeze fallback
-Inherits=breeze,hicolor
+Inherits=breeze-dark,breeze,hicolor
+FollowsColorScheme=true
 Directories=scalable/apps,scalable/places
 [scalable/apps]
 Size=48

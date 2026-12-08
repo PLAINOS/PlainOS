@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Ouvre un programme Windows (.exe / .msi) avec Wine, après confirmation.
+set -euo pipefail
+file="$(realpath -- "${1:?Usage: plain-open-exe FICHIER}")"
+kdialog --title PlainOS --warningcontinuecancel \
+  "Lancer ce programme Windows ?
+$file
+
+N'ouvrez que des programmes dont vous connaissez la provenance." || exit 0
+case "${file,,}" in
+  *.msi) command=(wine msiexec /i "$file") ;;
+  *) command=(wine "$file") ;;
+esac
+cd -- "$(dirname -- "$file")"
+if ! "${command[@]}"; then
+  hint=""
+  dpkg -s wine32 >/dev/null 2>&1 || hint="
+Ce programme est peut-être en 32 bits : ouvrez « Bienvenue sur PlainOS », puis Gaming > Activer le gaming."
+  kdialog --title PlainOS --error "Le programme s'est arrêté avec une erreur.$hint"
+fi

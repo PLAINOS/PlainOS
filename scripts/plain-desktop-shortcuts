@@ -33,7 +33,8 @@ DEFAULT_SOURCES = [
     HOME / ".local/share/flatpak/exports/share/applications",
 ]
 # Entrées PlainOS internes : jamais copiées sur le Bureau.
-EXCLUDED_NAMES = {"plain-desktop-shortcuts.desktop", "plain-setup.desktop"}
+EXCLUDED_NAMES = {"plain-desktop-shortcuts.desktop", "plain-setup.desktop",
+                  "plain-open-exe.desktop", "plain-open-deb.desktop"}
 WATCH_INTERVAL_SECONDS = 20
 
 
@@ -92,7 +93,8 @@ def sync() -> int:
         if not directory.is_dir():
             continue
         try:
-            candidates = sorted(directory.glob("*.desktop"))
+            # Wine range les programmes Windows installés dans des sous-dossiers.
+            candidates = sorted(directory.glob("*.desktop")) + sorted(directory.glob("wine/**/*.desktop"))
         except OSError:
             continue
         for source in candidates:

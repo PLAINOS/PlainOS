@@ -1,0 +1,31 @@
+# Variante desktop uniquement (voir scripts/build-iso.sh). Les recommandations APT
+# sont désactivées : tout ce qui est nécessaire doit être listé ici.
+# Wi-Fi
+wpasupplicant
+wireless-regdb
+rfkill
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+# Bluetooth
+bluez
+bluez-firmware
+bluedevil
+libspa-0.2-bluetooth
+# Store et paquets
+plasma-discover
+plasma-discover-backend-flatpak
+kdialog
+# Programmes Windows
+wine
+wine64
+# Assistant de bienvenue
+python3-pyqt6
+# Personnalisation et widgets
+kde-config-gtk-style
+kde-config-sddm
+plasma-widgets-addons
+plasma-systemmonitor
+ksystemstats
