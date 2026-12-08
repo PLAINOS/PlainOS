@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
-"""Create desktop copies of newly installed application launchers.
+"""Crée sur le Bureau des raccourcis vers les applications installées.
 
-Only .desktop files already exported by trusted package managers are copied.
-The script never executes launcher contents and never overwrites user files.
+Seuls les fichiers `.desktop` déjà exportés par les gestionnaires de paquets de
+confiance (APT/DEB, Flatpak, installations locales de l'utilisateur) sont copiés.
+Le script n'exécute jamais le contenu d'un lanceur, n'écrase jamais un fichier
+existant de l'utilisateur et n'utilise aucun shell.
+
+Usage :
+  plain-desktop-shortcuts            synchronisation unique
+  plain-desktop-shortcuts --watch    synchronisation puis scrutation lente (session)
+
+Variables d'environnement (tests et diagnostic uniquement) :
+  PLAIN_SHORTCUTS_SOURCES  liste de répertoires séparés par ':' remplaçant les sources par défaut
+  PLAIN_SHORTCUTS_DESKTOP  répertoire Bureau de destination
 """
 from __future__ import annotations
+
 import configparser
 import os
 from pathlib import Path
@@ -14,16 +25,29 @@ import sys
 import time
 
 HOME = Path.home()
-APP_DIRS = [
+DEFAULT_SOURCES = [
     Path("/usr/share/applications"),
     Path("/usr/local/share/applications"),
     HOME / ".local/share/applications",
     Path("/var/lib/flatpak/exports/share/applications"),
     HOME / ".local/share/flatpak/exports/share/applications",
 ]
-EXCLUDED = {"plain-setup.desktop", "plain-desktop-shortcuts.desktop"}
+# Entrées PlainOS internes : jamais copiées sur le Bureau.
+EXCLUDED_NAMES = {"plain-desktop-shortcuts.desktop", "plain-setup.desktop"}
+WATCH_INTERVAL_SECONDS = 20
+
+
+def source_dirs() -> list[Path]:
+    override = os.environ.get("PLAIN_SHORTCUTS_SOURCES")
+    if override is not None:
+        return [Path(p) for p in override.split(":") if p]
+    return DEFAULT_SOURCES
+
 
 def desktop_dir() -> Path:
+    override = os.environ.get("PLAIN_SHORTCUTS_DESKTOP")
+    if override:
+        return Path(override)
     try:
         result = subprocess.run(["xdg-user-dir", "DESKTOP"], check=True, text=True,
                                 capture_output=True, timeout=3)
@@ -34,8 +58,10 @@ def desktop_dir() -> Path:
         pass
     return HOME / "Desktop"
 
+
 def is_launcher(path: Path) -> bool:
-    if path.name in EXCLUDED or not path.is_file() or path.is_symlink():
+    """Vrai pour un lanceur visible d'application. Ne lit que du texte, n'exécute rien."""
+    if path.name in EXCLUDED_NAMES or path.is_symlink() or not path.is_file():
         return False
     parser = configparser.ConfigParser(interpolation=None, strict=False)
     try:
@@ -45,14 +71,24 @@ def is_launcher(path: Path) -> bool:
                 and bool(entry.get("Exec", "").strip())
                 and entry.get("NoDisplay", "false").lower() != "true"
                 and entry.get("Hidden", "false").lower() != "true")
-    except (OSError, KeyError, configparser.Error):
+    except (OSError, KeyError, configparser.Error, UnicodeDecodeError):
         return False
+
+
+def mark_trusted(path: Path) -> None:
+    """Demande à GIO de faire confiance au lanceur (best-effort, sans shell)."""
+    try:
+        subprocess.run(["gio", "set", str(path), "metadata::trusted", "true"],
+                       check=False, capture_output=True, timeout=3)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
 
 def sync() -> int:
     target = desktop_dir()
     target.mkdir(parents=True, exist_ok=True)
     created = 0
-    for directory in APP_DIRS:
+    for directory in source_dirs():
         if not directory.is_dir():
             continue
         try:
@@ -66,23 +102,26 @@ def sync() -> int:
             if destination.exists() or destination.is_symlink():
                 continue
             try:
-                shutil.copy2(source, destination)
+                shutil.copyfile(source, destination, follow_symlinks=False)
                 destination.chmod(0o755)
+                mark_trusted(destination)
                 created += 1
             except OSError:
                 continue
     return created
 
-def main() -> int:
-    watch = "--watch" in sys.argv[1:]
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
     sync()
-    if not watch:
+    if "--watch" not in args:
         return 0
-    # Poll slowly: this also catches Flatpak exports and apps installed by
-    # browsers without requiring a daemon or elevated privileges.
+    # Scrutation lente : détecte aussi les exports Flatpak et les applications
+    # installées par un navigateur, sans démon ni privilège.
     while True:
-        time.sleep(20)
+        time.sleep(WATCH_INTERVAL_SECONDS)
         sync()
+
 
 if __name__ == "__main__":
     try:

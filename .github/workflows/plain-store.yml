@@ -19,7 +19,7 @@ jobs:
             libxkbcommon-dev qml6-module-qtquick qml6-module-qtquick-controls \
             qml6-module-qtquick-layouts qml6-module-qtquick-window \
             qml6-module-qtqml-workerscript qml6-module-qtquick-templates appstream \
-            flatpak packagekit dpkg-dev file python3 qml6-module-qttest qml6-module-qtcore
+            flatpak packagekit dpkg-dev python3 qml6-module-qttest qml6-module-qtcore
           useradd --create-home builder
           chown -R builder "$GITHUB_WORKSPACE"
       - name: Compile and run unprivileged native tests
