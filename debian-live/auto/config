@@ -22,6 +22,7 @@ lb config noauto \
   --bootloaders "${PLAINOS_BOOTLOADERS:-syslinux grub-efi}" \
   --uefi-secure-boot disable \
   --debian-installer live \
+  --debian-installer-gui false \
   --debian-installer-distribution trixie \
   --memtest none \
   --iso-application "PlainOS Debian Live" \
