@@ -30,11 +30,6 @@ if command -v plasmashell >/dev/null; then
     mkdir -p /etc/flatpak/remotes.d
     python3 -c 'import urllib.request as u; data = u.urlopen("https://dl.flathub.org/repo/flathub.flatpakrepo", timeout=60).read(); open("/etc/flatpak/remotes.d/flathub.flatpakrepo", "wb").write(data)' \
         || echo 'AVERTISSEMENT : Flathub non configuré.' >&2
-    # Jeux prêts dès le départ : Steam, Wine 32 bits et pilotes 32 bits.
-    dpkg --add-architecture i386
-    apt-get update
-    apt-get install -y --no-install-recommends steam-installer wine32:i386 \
-        libgl1-mesa-dri:i386 mesa-vulkan-drivers:i386 gamemode
     # Une seule application « Paramètres » au lieu de deux entrées presque identiques.
     settings=/usr/share/applications/systemsettings.desktop
     if [[ -f "$settings" ]]; then

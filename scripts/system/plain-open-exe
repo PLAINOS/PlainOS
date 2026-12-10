@@ -45,6 +45,6 @@ cd -- "$(dirname -- "$file")"
 if ! "${command[@]}"; then
   hint=""
   dpkg -s wine32 >/dev/null 2>&1 || hint="
-Ce programme est peut-être en 32 bits : ouvrez « Bienvenue sur PlainOS », puis Gaming > Réparer le gaming."
+Ce programme est peut-être en 32 bits : ouvrez « Bienvenue sur PlainOS », puis Gaming > Activer le gaming."
   kdialog --title PlainOS --error "Le programme s'est arrêté avec une erreur.$hint"
 fi
