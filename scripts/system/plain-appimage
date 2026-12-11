@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Gestion AppImage par utilisateur, sans privilèges root ni exécution à l'installation."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import sys
+import tempfile
+
+APP_DIR = Path.home() / ".local/opt/plain-appimages"
+DESKTOP_DIR = Path.home() / ".local/share/applications"
+STATE_DIR = Path.home() / ".local/share/plain-appimage"
+STATE = STATE_DIR / "installed.json"
+MAGIC = b"AI"
+MAX_NAME = 80
+
+
+def fail(message: str) -> None:
+    raise ValueError(message)
+
+
+def digest_file(path: Path) -> tuple[str, int]:
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as stream:
+        while True:
+            block = stream.read(1024 * 1024)
+            if not block:
+                break
+            digest.update(block)
+            size += len(block)
+    return digest.hexdigest(), size
+
+
+def is_appimage(path: Path) -> bool:
+    if path.is_symlink() or not path.is_file():
+        return False
+    try:
+        if not os.access(path, os.X_OK):
+            return False
+        with path.open("rb") as stream:
+            header = stream.read(11)
+        # ELF magic followed by the AppImage marker and supported type byte.
+        return header[:4] == b"\x7fELF" and header[8:10] == MAGIC and header[10:11] in (b"\x01", b"\x02")
+    except OSError:
+        return False
+
+
+def safe_id(value: str) -> str:
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}\.desktop", value):
+        fail("Identifiant AppImage invalide.")
+    return value
+
+
+def load_state() -> dict:
+    if not STATE.exists():
+        return {}
+    if STATE.is_symlink() or not STATE.is_file():
+        fail("Fichier d'état AppImage invalide.")
+    data = json.loads(STATE.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        fail("Fichier d'état AppImage invalide.")
+    return data
+
+
+def desktop_exec(path: Path) -> str:
+    # Desktop Entry Exec quoting: no shell is involved.
+    value = str(path)
+    value = value.replace("\\", "\\\\").replace('"', '\\"').replace("$", "\\$").replace("`", "\\`")
+    return '"' + value + '"'
+
+
+def install(source: Path) -> None:
+    source = source.expanduser()
+    if not is_appimage(source):
+        fail("Fichier refusé : AppImage ELF valide et exécutable attendu.")
+    print("Sécurité : une AppImage est un programme exécutable fourni par son éditeur.")
+    print("PlainOS ne peut pas garantir son origine, sa signature ni son innocuité.")
+    print("L'installation copie le fichier dans votre compte ; aucun accès administrateur n'est demandé.")
+    if input("Continuer uniquement si vous faites confiance à sa source ? [oui/ non] ").strip().lower() not in ("oui", "o"):
+        print("Installation annulée.")
+        return
+
+    sha, size = digest_file(source)
+    label = re.sub(r"[^a-zA-Z0-9._-]+", "-", source.stem).strip("-.")[:MAX_NAME] or "application"
+    app_name = f"{label}-{sha[:12]}.AppImage"
+    desktop_name = f"plain-appimage-{label}-{sha[:12]}.desktop"
+    APP_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+    DESKTOP_DIR.mkdir(parents=True, exist_ok=True)
+    STATE_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+    target = APP_DIR / app_name
+    desktop = DESKTOP_DIR / desktop_name
+    state = load_state()
+    if target.exists() or target.is_symlink() or desktop.exists() or desktop.is_symlink() or desktop_name in state:
+        fail("Cette AppImage semble déjà installée ; aucun fichier ne sera remplacé.")
+
+    # Exclusive creation prevents overwriting user files and symlink targets.
+    with source.open("rb") as src, target.open("xb") as dst:
+        shutil.copyfileobj(src, dst, 1024 * 1024)
+    target.chmod(0o755)
+    copied_sha, copied_size = digest_file(target)
+    if copied_sha != sha or copied_size != size:
+        target.unlink(missing_ok=True)
+        fail("La copie ne correspond pas au fichier source.")
+    entry = (
+        "[Desktop Entry]\n"
+        "Type=Application\n"
+        f"Name={label}\n"
+        "Comment=Application AppImage (source à vérifier)\n"
+        f"Exec={desktop_exec(target)}\n"
+        "Terminal=false\n"
+        "Categories=Utility;\n"
+        "X-PlainOS-AppImage=true\n"
+    )
+    try:
+        with desktop.open("x", encoding="utf-8") as stream:
+            stream.write(entry)
+        state[desktop_name] = {"app": app_name, "sha256": sha, "size": size}
+        fd, temp_name = tempfile.mkstemp(prefix=".installed-", dir=STATE_DIR)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                json.dump(state, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+            os.chmod(temp_name, 0o600)
+            os.replace(temp_name, STATE)
+        finally:
+            Path(temp_name).unlink(missing_ok=True)
+    except BaseException:
+        desktop.unlink(missing_ok=True)
+        target.unlink(missing_ok=True)
+        raise
+    print(f"Installée pour l'utilisateur : {desktop_name}")
+    print("L'application n'a pas été lancée.")
+
+
+def remove(desktop_id: str) -> None:
+    desktop_id = safe_id(desktop_id)
+    state = load_state()
+    record = state.get(desktop_id)
+    if not isinstance(record, dict):
+        fail("AppImage non gérée ou déjà supprimée.")
+    app_name = record.get("app")
+    if not isinstance(app_name, str) or Path(app_name).name != app_name or not app_name.endswith(".AppImage"):
+        fail("Entrée d'état invalide ; aucun fichier supprimé.")
+    desktop = DESKTOP_DIR / desktop_id
+    app = APP_DIR / app_name
+    for path in (desktop, app):
+        if path.is_symlink():
+            fail("Lien symbolique détecté ; suppression refusée.")
+    if desktop.exists():
+        desktop.unlink()
+    if app.exists():
+        sha, size = digest_file(app)
+        if sha != record.get("sha256") or size != record.get("size"):
+            fail("Le fichier AppImage a changé ; suppression refusée pour préserver les données.")
+        app.unlink()
+    del state[desktop_id]
+    fd, temp_name = tempfile.mkstemp(prefix=".installed-", dir=STATE_DIR)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(state, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        os.chmod(temp_name, 0o600)
+        os.replace(temp_name, STATE)
+    finally:
+        Path(temp_name).unlink(missing_ok=True)
+    print("Raccourci et AppImage gérés supprimés.")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="PlainOS — gestion AppImage sans privilèges administrateur")
+    sub = parser.add_subparsers(dest="action", required=True)
+    add = sub.add_parser("install", help="copier une AppImage et créer un raccourci utilisateur")
+    add.add_argument("file", type=Path)
+    delete = sub.add_parser("remove", help="désinstaller une AppImage gérée")
+    delete.add_argument("desktop_id")
+    args = parser.parse_args()
+    try:
+        if args.action == "install":
+            install(args.file)
+        else:
+            remove(args.desktop_id)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        print("Erreur Plain AppImage : " + str(exc), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
