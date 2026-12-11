@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Read-only diagnostic commands. No shell evaluation or privilege escalation.
+set -u
+export LC_ALL=C
+usage() {
+    cat <<'HELP'
+PlainOS — diagnostic en lecture seule
+Usage : plain-system status|hardware|usb|services|updates|firewall
+ status   : version, noyau, mémoire et services en échec
+ hardware : processeur, disques et périphériques PCI
+ usb      : périphériques USB
+ services : services systemd chargés et leur état
+ updates  : liste locale des mises à jour APT (sans actualiser les listes)
+ firewall : état du service nftables, sans modifier les règles
+Ces informations peuvent contenir des données personnelles.
+HELP
+}
+run() {
+    local executable=$1
+    if command -v "$executable" >/dev/null 2>&1; then
+        "$@" || printf 'Commande indisponible ou erreur : %s\n' "$executable" >&2
+    else
+        printf 'Outil absent : %s\n' "$executable" >&2
+    fi
+}
+[[ $# -eq 1 ]] || { usage >&2; exit 2; }
+case "$1" in
+    status)
+        if [[ -r /etc/os-release ]]; then cat /etc/os-release; fi
+        run uname -srmo
+        run free -h
+        run systemctl --failed --no-pager
+        ;;
+    hardware)
+        run lscpu
+        run lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS
+        run lspci -nnk
+        ;;
+    usb) run lsusb ;;
+    services) run systemctl list-units --type=service --all --no-pager ;;
+    updates)
+        printf '%s\n' 'Listes locales uniquement ; actualiser séparément avec sudo apt update si souhaité.'
+        run apt list --upgradable
+        ;;
+    firewall)
+        printf '%s\n' 'État du service uniquement : il ne prouve pas que les règles protègent le système.'
+        run systemctl status nftables.service --no-pager
+        ;;
+    *) usage >&2; exit 2 ;;
+esac

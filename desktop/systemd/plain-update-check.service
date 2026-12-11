@@ -1,0 +1,5 @@
+[Unit]
+Description=PlainOS check for official GitHub releases (read only)
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/plain-update-check --automatic

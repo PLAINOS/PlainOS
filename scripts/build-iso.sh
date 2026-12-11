@@ -48,6 +48,11 @@ if [[ ! -e "$work/.plainos-generated-build" ]]; then
             install -Dm644 "$deb" "$work/config/includes.chroot_before_packages/opt/plainos-pkgs/$(basename "$deb")"
         done
     fi
+    install -Dm755 "$root/scripts/system/plain-pkg" "$work/config/includes.chroot/usr/local/bin/plain-pkg"
+    install -Dm755 "$root/scripts/system/plain-backup" "$work/config/includes.chroot/usr/local/bin/plain-backup"
+    install -Dm644 "$root/docs/system/APPROCHE-MODULAIRE.md" "$work/config/includes.chroot/usr/share/doc/plainos/APPROCHE-MODULAIRE.md"
+    install -Dm644 "$root/docs/system/SAUVEGARDE.md" "$work/config/includes.chroot/usr/share/doc/plainos/SAUVEGARDE.md"
+    install -Dm644 "$root/docs/system/PERFORMANCES.md" "$work/config/includes.chroot/usr/share/doc/plainos/PERFORMANCES.md"
     install -Dm755 "$root/scripts/plain-game" "$work/config/includes.chroot/usr/local/bin/plain-game"
     install -Dm755 "$root/scripts/plain-driver-update" "$work/config/includes.chroot/usr/local/bin/plain-driver-update"
     sed -i "s/^linux-image-amd64$/linux-image-$arch/" "$work/config/package-lists/plainos-base.list.chroot"
