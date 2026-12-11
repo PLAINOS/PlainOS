@@ -1,0 +1,8 @@
+[Unit]
+Description=PlainOS daily GitHub release check
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=1d
+RandomizedDelaySec=30min
+[Install]
+WantedBy=timers.target

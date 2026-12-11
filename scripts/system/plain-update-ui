@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Manual KDE release-check dialog. Never downloads or installs software."""
+import subprocess
+import sys
+
+
+def main():
+    try:
+        result = subprocess.run(['/usr/local/bin/plain-update-check'], capture_output=True,
+                                text=True, timeout=25, check=False)
+        text = (result.stdout + '\n' + result.stderr).strip()
+        if result.returncode:
+            text = 'La vérification a échoué.\n\n' + text
+        text += '\n\nInstallation désactivée : aucune chaîne de publication signée et de restauration validée.'
+        subprocess.run(['kdialog', '--title', 'PlainOS — releases GitHub', '--msgbox', text], check=True, timeout=600)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print('Interface indisponible :', exc, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
