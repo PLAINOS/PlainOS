@@ -14,6 +14,13 @@ host_arch="$(dpkg --print-architecture)"
 command -v lb >/dev/null || { echo 'Installe live-build et ses dépendances.' >&2; exit 1; }
 work="$root/build/live-$variant-$arch"
 mkdir -p "$root/artifacts/$variant/$arch" "$work"
+# live-build caches package lists, chroots and staged sources. Reusing them can
+# silently ship an old image after a source or package update.
+if [[ -e "$work/.plainos-generated-build" ]]; then
+    echo "Espace de construction existant : $work" >&2
+    echo "Supprime ce dossier de construction uniquement, puis relance pour reconstruire avec les sources et paquets actuels." >&2
+    exit 1
+fi
 if [[ ! -e "$work/.plainos-generated-build" ]]; then
     [[ -z "$(ls -A "$work")" ]] || { echo 'Refus de remplacer un dossier existant.' >&2; exit 2; }
     cp -a "$root/debian-live/auto" "$root/debian-live/config" "$work/"

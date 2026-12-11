@@ -25,6 +25,7 @@ libqt6svg6
 xwayland
 xserver-xorg-core
 xserver-xorg-video-vesa
+xserver-xorg-video-vmware
 xserver-xorg-input-libinput
 libgl1-mesa-dri
 mesa-vulkan-drivers

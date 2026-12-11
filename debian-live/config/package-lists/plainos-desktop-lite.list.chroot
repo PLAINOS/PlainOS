@@ -14,6 +14,7 @@ pipewire
 wireplumber
 xorg
 xserver-xorg-video-vesa
+xserver-xorg-video-vmware
 xserver-xorg-input-libinput
 libgl1-mesa-dri
 fonts-noto-core

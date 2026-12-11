@@ -61,3 +61,26 @@ Sans machine locale : GitHub → Actions → « Build PlainOS ISO » → Run wor
 L'ISO validée (boot QEMU) est téléchargeable dans les « Artifacts » du run.
 Dans VirtualBox : Nouvelle VM → Linux/Debian 64 bits → 4 Go RAM → monter l'ISO dans
 le lecteur optique → démarrer. Aucune clé USB n'est nécessaire.
+
+## Écran bleu ou démarrage bloqué dans VirtualBox
+
+L'écran bleu peut être celui de l'installateur Debian : il ne permet pas à lui
+seul de déterminer la cause du blocage. Éteindre la VM, vérifier l'empreinte
+SHA-256 de l'ISO et utiliser VirtualBox à jour, Debian 64 bits, 4 Go de RAM,
+2 processeurs, VMSVGA, 128 Mo de mémoire vidéo et accélération 3D désactivée.
+Démarrer d'abord l'entrée **Live** plutôt que l'installateur. Tester aussi avec
+un disque virtuel vierge, sans toucher aux données existantes.
+
+Si le problème persiste, noter l'entrée choisie, la version et l'empreinte de
+l'ISO, la version de VirtualBox et le dernier message visible. Pour un blocage
+pendant l'installation, essayer Alt+F4 dans la VM pour consulter les journaux
+de l'installateur, puis Alt+F1 pour revenir. Envoyer également le fichier
+`VBox.log` de la VM. Ne pas partager de données personnelles présentes dans les
+journaux sans les vérifier au préalable.
+
+Les corrections de ce dépôt ne modifient pas une ISO déjà téléchargée : il faut
+construire ou télécharger une nouvelle image contenant ces changements. Pour
+reconstruire après une précédente construction, supprimer uniquement le dossier
+`build/live-desktop-amd64` généré, puis relancer la construction. Les paquets
+Debian sont récupérés à la construction ; aucune mise à jour n'est appliquée à
+une VM ou à une installation existante automatiquement.
