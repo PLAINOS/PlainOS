@@ -10,7 +10,7 @@ intégration/paramétrage requis ; **à développer** = manque ou reste incomple
 
 | Domaine | Existant dans les sources | À configurer / développer / tester |
 |---|---|---|
-| Terminal | Konsole déclaré pour desktop ; APT, dpkg et bash dans la base. | Vérifier disponibilité Debian et choisir l'installation de Fastfetch, btop, ncdu, micro, zoxide, fzf, eza, bat, ripgrep, tldr, tmux et htop. Aucun n'est garanti préinstallé. Tester les noms Debian et les intégrations shell. |
+| Terminal | Konsole déclaré pour desktop ; APT, dpkg et bash dans la base. | Fastfetch, btop, ncdu, micro, zoxide, fzf, eza, bat, ripgrep, tldr, tmux et htop sont déclarés pour la prochaine image desktop. Leur installation effective, les noms de commandes Debian (notamment batcat pour bat) et les intégrations shell restent à tester ; aucune activation shell automatique. |
 | KDE | Ressources PlainOS, couleurs claires/sombres, fonds, icônes, disposition Plasma et paquets de widgets. | Intégration effective, curseurs, fonds dynamiques, flou, animations, dock, écran de démarrage et connexion personnalisés à configurer/compléter et tester en session réelle. |
 | Système | NetworkManager, nftables et fwupd déclarés ; scripts de diagnostic et de pilotes ; Discover pour desktop. | Interfaces de pilotes, services et pare-feu ; nettoyage sûr, démarrage, réparation, sauvegarde/restauration et USB de récupération à concevoir ou intégrer. Tester réseau, USB et matériel. |
 | Applications | Firefox ESR et Dolphin déclarés ; Discover. | Évaluer disponibilité, licence et installation facultative de VLC, GIMP, Krita, Kdenlive, OBS, LibreOffice, Thunderbird, KeePassXC, Filelight et KDE Connect ; tester chacune. |
