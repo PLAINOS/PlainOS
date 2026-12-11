@@ -21,7 +21,22 @@ jobs:
           sudo docker image prune -af || true
           df -h /
       - name: Build Desktop ISO in Debian 13
-        run: bash scripts/build-in-docker.sh desktop
+        shell: bash
+        run: |
+          set +e
+          set -o pipefail
+          bash scripts/build-in-docker.sh desktop 2>&1 | tee "$RUNNER_TEMP/plainos-build.log"
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            # Expose a bounded, escaped tail in the check annotations so that
+            # failures remain diagnosable even if full Actions logs are unavailable.
+            tail -n 35 "$RUNNER_TEMP/plainos-build.log" | while IFS= read -r line; do
+              line=${line//'%'/'%25'}
+              line=${line//$'\r'/'%0D'}
+              printf '::error title=ISO build failed::%s\n' "$line"
+            done
+          fi
+          exit "$result"
       - name: Preserve ISO and clean temporary build files
         run: |
           sudo chown -R "$USER" artifacts
