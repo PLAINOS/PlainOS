@@ -1,0 +1,56 @@
+name: Validate Desktop ISO (no release)
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validate-desktop-iso-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-boot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore executable bits
+        run: chmod +x scripts/*.sh scripts/plain-* scripts/system/* debian-live/auto/* debian-live/config/hooks/live/* debian-live/config/includes.chroot/usr/local/bin/*
+      - name: Free disk space on disposable runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune -af || true
+          df -h /
+      - name: Build Desktop ISO in Debian 13
+        run: bash scripts/build-in-docker.sh desktop
+      - name: Preserve ISO and clean temporary build files
+        run: |
+          sudo chown -R "$USER" artifacts
+          sudo rm -rf build
+          sudo docker system prune -af || true
+          (cd artifacts/desktop/amd64 && sha256sum -c SHA256SUMS)
+      - name: Boot live ISO with QEMU (not installation or GUI validation)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86
+          if [ -e /dev/kvm ]; then sudo chmod a+rw /dev/kvm; fi
+          python3 tools/boot-smoke.py artifacts/desktop/amd64/PlainOS-Desktop-AMD64.iso --timeout 1500
+      - name: Upload boot log even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plainos-iso-boot-log
+          path: artifacts/boot.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload test ISO and checksums (not a release)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plainos-desktop-test-iso
+          path: |
+            artifacts/desktop/amd64/PlainOS-Desktop-AMD64.iso
+            artifacts/desktop/amd64/SHA256SUMS
+            artifacts/desktop/amd64/image-packages.tsv
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

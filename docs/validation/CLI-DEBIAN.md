@@ -18,3 +18,10 @@ Les tests VirtualBox, matériel réel, mise à jour signée, sauvegarde et resta
 restent nécessaires. La récupération et l'installation automatisée GitHub ne sont
 pas implémentées ; ne pas publier ces fonctions comme terminées. Ne pas confondre
 les mises à jour des paquets APT avec les releases GitHub.
+
+Le workflow `Validate Desktop ISO (no release)` construit également l'ISO sur
+une pull request, vérifie son empreinte et tente un démarrage Live QEMU. En cas de
+succès, l'image de test est disponible temporairement comme artefact Actions ;
+aucune release n'est créée. Le marqueur série confirme seulement le démarrage
+Live jusqu'au service de validation, pas l'affichage du bureau ni l'installation.
+Les résultats doivent être consultés sur l'exécution correspondante.
