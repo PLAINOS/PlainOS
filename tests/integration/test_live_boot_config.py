@@ -18,6 +18,13 @@ class LiveBootConfigTests(unittest.TestCase):
             with self.subTest(variant=variant):
                 self.assertIn('xserver-xorg-video-vmware', packages)
 
+    def test_desktop_includes_requested_terminal_tools(self):
+        packages = (ROOT / 'debian-live/config/package-lists/plainos-desktop.list.chroot').read_text().splitlines()
+        for package in ('fastfetch', 'btop', 'ncdu', 'micro', 'zoxide', 'fzf',
+                        'eza', 'bat', 'ripgrep', 'tldr', 'tmux', 'htop'):
+            with self.subTest(package=package):
+                self.assertIn(package, packages)
+
     def test_rebuild_does_not_silently_reuse_generated_workspace(self):
         script = (ROOT / 'scripts/build-iso.sh').read_text()
         guard = script.index('if [[ -e "$work/.plainos-generated-build" ]]')

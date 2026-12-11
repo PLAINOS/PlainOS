@@ -38,3 +38,16 @@ firefox-esr
 # Raccourcis automatiques (plain-desktop-shortcuts) : xdg-user-dir et gio.
 xdg-user-dirs
 libglib2.0-bin
+# Outils terminal Debian (sans dépôt tiers ni remplacement d'APT).
+fastfetch
+btop
+ncdu
+micro
+zoxide
+fzf
+eza
+bat
+ripgrep
+tldr
+tmux
+htop
