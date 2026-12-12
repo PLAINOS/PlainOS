@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="branding/plainos-logo.png" alt="Logo PlainOS" width="180">
+  <img src="branding/plainos-logo-transparent.png" alt="Logo PlainOS" width="180">
 </p>
 
 <h1 align="center">PlainOS</h1>
@@ -28,7 +28,7 @@
   <a href="#documentation">Documentation</a>
 </p>
 
-> **⚠️ Projet en développement (version 0.2.0-dev).** Les images se construisent automatiquement mais doivent être testées en machine virtuelle avant tout usage sur un vrai PC. Voir [Limites connues](#limites-connues).
+> **⚠️ Projet en développement (version 0.2.0-dev.1).** Les images se construisent automatiquement mais doivent être testées en machine virtuelle avant tout usage sur un vrai PC. Voir [Limites connues](#limites-connues).
 
 ---
 
@@ -161,8 +161,8 @@ Les contributions sont bienvenues, même petites.
 
 ## Documentation
 
-[Installation](INSTALL.md) · [Architecture](ARCHITECTURE.md) · [Feuille de route](ROADMAP.md) · [Sécurité](SECURITY.md) · [Journal des changements](CHANGELOG.md)
-· [Mode Live](docs/live/README.md) · [Design system](docs/design-system/README.md) · [Jeux `.pgame`](games/README.md) · [Pilotes et firmware](system/drivers/README.md)
+[Installation](INSTALL.md) · [Architecture](ARCHITECTURE.md) · [Feuille de route](ROADMAP.md) · [Sécurité](SECURITY.md) · [Contribuer](CONTRIBUTING.md) · [Journal des changements](CHANGELOG.md)
+· [Mode Live](docs/live/README.md) · [Récupération](docs/RECOVERY.md) · [Matériel](docs/HARDWARE.md) · [Composants système](docs/SYSTEM-COMPONENTS.md) · [Design system](docs/design-system/README.md) · [Jeux `.pgame`](games/README.md) · [Pilotes et firmware](system/drivers/README.md)
 
 ## Licence
 

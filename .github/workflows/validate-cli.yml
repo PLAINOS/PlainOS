@@ -24,6 +24,7 @@ jobs:
           done
       - name: Run isolated integration tests
         run: |
+          python3 -m unittest discover -s tests/integration -p 'test_version_consistency.py' -v
           python3 -m unittest discover -s tests/integration -p 'test_plain_performance.py' -v
           python3 -m unittest discover -s tests/integration -p 'test_plain_backup.py' -v
           python3 -m unittest discover -s tests/integration -p 'test_plain_appimage.py' -v

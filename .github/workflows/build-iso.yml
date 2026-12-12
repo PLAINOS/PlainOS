@@ -5,6 +5,9 @@ on:
       variant:
         description: "desktop | lite | minimal"
         default: desktop
+      publish_unvalidated:
+        description: "true = publier quand même en PRÉ-VERSION si le test de démarrage échoue (déconseillé)"
+        default: "false"
   push:
     tags: ['v*']
 permissions:
@@ -15,6 +18,7 @@ jobs:
     timeout-minutes: 150
     env:
       VARIANT: ${{ inputs.variant || 'desktop' }}
+      PUBLISH_UNVALIDATED: ${{ inputs.publish_unvalidated || 'false' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +50,16 @@ jobs:
           sudo chmod 666 /dev/kvm || true
           python3 tools/boot-smoke.py artifacts/$VARIANT/amd64/PlainOS-*-AMD64.iso --timeout 1500
 
+      - name: Isolated unit tests (recorded in the test report)
+        id: unittests
+        continue-on-error: true
+        run: |
+          mkdir -p report
+          python3 -I -m unittest discover -s tests/integration -p 'test_version_consistency.py' -v 2>&1 | tee report/unit.log
+          for t in plain_performance plain_backup plain_appimage plain_apps plain_pkg plain_system plain_update_check; do
+            python3 -I -m unittest discover -s tests/integration -p "test_$t.py" 2>&1 | tee -a report/unit.log
+          done
+
       - name: Prepare files for download (split if > 1.9 GiB)
         run: |
           mkdir -p release
@@ -62,13 +76,56 @@ jobs:
           fi
           ls -lh
 
+      - name: Write test report
+        if: always()
+        run: |
+          mkdir -p release
+          boot="${{ steps.boottest.outcome }}"; units="${{ steps.unittests.outcome }}"
+          {
+            echo "# Rapport de test PlainOS"
+            echo
+            echo "- Date (UTC) : $(date -u +%Y-%m-%d\ %H:%M)"
+            echo "- Commit : ${GITHUB_SHA}"
+            echo "- Version (fichier VERSION) : $(cat VERSION)"
+            echo "- Variante : ${VARIANT} (amd64)"
+            echo "- Test de démarrage QEMU (marqueur série) : **${boot}**"
+            echo "- Tests unitaires isolés : **${units}** (informatif, ne bloque pas la publication)"
+            echo
+            echo "Le test de démarrage prouve seulement que le système Live atteint le marqueur de démarrage"
+            echo "dans QEMU. Il ne teste ni l'installation, ni le matériel réel, ni VirtualBox."
+            echo
+            echo "## Sommes de contrôle"
+            echo '```'
+            cat release/SHA256SUMS 2>/dev/null || echo "(non générées)"
+            echo '```'
+            echo
+            echo "## Tests unitaires"
+            echo '```'
+            tail -n 60 report/unit.log 2>/dev/null || echo "(aucun journal)"
+            echo '```'
+          } > TEST-REPORT.md
+          cp TEST-REPORT.md release/TEST-REPORT.md
+          cat TEST-REPORT.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the NON-VALIDATED ISO as a short-lived artifact
+        if: steps.boottest.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlainOS-ISO-NON-VALIDEE
+          path: release/*
+          retention-days: 5
+          compression-level: 0
+
       - name: Publish GitHub Release (download link)
+        if: steps.boottest.outcome == 'success' || env.PUBLISH_UNVALIDATED == 'true'
         run: |
           tag="iso-$(date -u +%Y%m%d-%H%M)"
+          flags="--latest"
           if [ "${{ steps.boottest.outcome }}" = "success" ]; then
             status="✅ Démarrage vérifié automatiquement dans QEMU."
           else
-            status="⚠️ Test de démarrage automatique non concluant : teste l'ISO dans VirtualBox avant usage."
+            status="⚠️ **PRÉ-VERSION NON VALIDÉE** : le test de démarrage automatique a échoué. Publiée à la demande, à tester en machine virtuelle uniquement."
+            flags="--prerelease"
           fi
           if [ "${SPLIT:-0}" = "1" ]; then
             how="L'ISO dépasse 2 Go et est coupée en morceaux. Télécharge TOUS les fichiers \`.part00\`, \`.part01\`… dans le même dossier, puis :
@@ -81,8 +138,8 @@ jobs:
 
           $how
 
-          Vérification : \`SHA256SUMS\`. VirtualBox : Linux / Debian (64-bit), 4 Go de RAM, 128 Mo de mémoire vidéo, ISO dans le lecteur optique (pas de clé USB). Guide : docs/live/README.md"
-          gh release create "$tag" release/* --title "PlainOS ISO $tag ($VARIANT, amd64)" --notes "$notes" --latest
+          Vérification : \`SHA256SUMS\`. Rapport de test : \`TEST-REPORT.md\`. VirtualBox : Linux / Debian (64-bit), 4 Go de RAM, 128 Mo de mémoire vidéo, ISO dans le lecteur optique (pas de clé USB). Guide : docs/live/README.md"
+          gh release create "$tag" release/* --title "PlainOS ISO $tag ($VARIANT, amd64)" --notes "$notes" $flags
           echo "### Lien de téléchargement" >> "$GITHUB_STEP_SUMMARY"
           echo "https://github.com/${{ github.repository }}/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
 
@@ -92,3 +149,10 @@ jobs:
           name: PlainOS-boot-log
           path: artifacts/boot.log
           if-no-files-found: ignore
+
+      - name: Fail the job when the ISO was not validated
+        if: steps.boottest.outcome != 'success'
+        run: |
+          echo "::error::Le test de démarrage a échoué : l'ISO n'est PAS publiée comme version officielle."
+          echo "L'ISO non validée est téléchargeable 5 jours dans l'artefact PlainOS-ISO-NON-VALIDEE."
+          exit 1
