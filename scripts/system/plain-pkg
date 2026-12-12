@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Read-only APT inspection: no mutation, shell interpolation, or root required.
+set -euo pipefail
+export LC_ALL=C
+usage() {
+    cat <<'HELP'
+PlainOS — informations APT (lecture seule)
+Usage : plain-pkg search MOT
+        plain-pkg info PAQUET
+        plain-pkg depends PAQUET
+        plain-pkg plan PAQUET [PAQUET ...]
+        plain-pkg updates
+        plain-pkg history
+search  : rechercher dans le catalogue APT local
+info    : versions, origine configurée et description du paquet
+depends : dépendances déclarées dans les métadonnées APT
+plan    : simuler l'installation, sans modifier le système
+updates : afficher les mises à jour connues localement
+history : afficher l'historique APT courant si accessible
+APT et ses dépôts restent seuls responsables de l'installation et des signatures.
+HELP
+}
+[[ $# -ge 1 ]] || { usage >&2; exit 2; }
+operation=$1; shift
+case "$operation" in
+    search)
+        [[ $# -eq 1 && ${#1} -le 100 && "$1" =~ ^[[:alnum:]][[:alnum:].+_-]*$ ]] || { usage >&2; exit 2; }
+        exec apt-cache search -- "$1"
+        ;;
+    info|depends|plan)
+        [[ $# -gt 0 ]] || { usage >&2; exit 2; }
+        if [[ "$operation" != plan && $# -ne 1 ]]; then usage >&2; exit 2; fi
+        for package in "$@"; do
+            [[ ${#package} -le 128 && "$package" =~ ^[a-z0-9][a-z0-9+.-]*(:[a-z0-9][a-z0-9-]*)?$ ]] || { printf 'Nom de paquet invalide : %s\n' "$package" >&2; exit 2; }
+        done
+        case "$operation" in
+            info) apt-cache policy -- "$1"; exec apt-cache show -- "$1" ;;
+            depends) exec apt-cache depends -- "$1" ;;
+            plan) exec apt-get --simulate --no-remove install -- "$@" ;;
+        esac
+        ;;
+    updates)
+        [[ $# -eq 0 ]] || { usage >&2; exit 2; }
+        printf '%s\n' 'Listes locales : actualiser séparément avec sudo apt update si souhaité.'
+        exec apt list --upgradable
+        ;;
+    history)
+        [[ $# -eq 0 ]] || { usage >&2; exit 2; }
+        file=/var/log/apt/history.log
+        [[ -r "$file" ]] || { echo "Historique courant inaccessible : $file" >&2; exit 1; }
+        printf '%s\n' 'Historique courant uniquement (les archives ne sont pas incluses) :'
+        exec cat -- "$file"
+        ;;
+    *) usage >&2; exit 2 ;;
+esac

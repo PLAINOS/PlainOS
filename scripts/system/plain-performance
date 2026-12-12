@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Hardware-aware power profiles and read-only performance indicators."""
+import argparse
+import glob
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+PROFILES = {'economy': 'power-saver', 'balanced': 'balanced', 'performance': 'performance', 'gaming': 'performance'}
+LABELS = {'economy': 'Économie', 'balanced': 'Équilibré', 'performance': 'Hautes performances', 'gaming': 'Gaming'}
+
+
+def command(*args):
+    return subprocess.run(args, check=True, capture_output=True, text=True, timeout=15)
+
+
+def available_profiles():
+    result = command('powerprofilesctl', 'list')
+    # powerprofilesctl prints e.g. "* performance:" or "  balanced:".
+    return set(re.findall(r'^\s*\*?\s*(power-saver|balanced|performance):\s*$', result.stdout, re.MULTILINE))
+
+
+def profiles():
+    available = available_profiles()
+    for name, backend in PROFILES.items():
+        print(f'{name:12} {LABELS[name]:20} {"disponible" if backend in available else "indisponible"} ({backend})')
+    print('Gaming utilise le profil énergétique performance ; aucun réglage GameMode ni GPU n’est activé.')
+
+
+def apply(profile):
+    backend = PROFILES[profile]
+    if backend not in available_profiles():
+        raise ValueError(f'Profil {profile} indisponible sur cet appareil ; aucun changement.')
+    # D-Bus/Polkit decides whether the current user is authorized. No sudo or
+    # fallback to sysfs writes, and no forced activation of unavailable profiles.
+    subprocess.run(['powerprofilesctl', 'set', backend], check=True, timeout=30)
+    print(f'Profil {LABELS[profile]} demandé via power-profiles-daemon.')
+    if profile == 'gaming':
+        print('Ce profil utilise performance ; GameMode et réglages GPU restent séparés.')
+
+
+def cpu_times():
+    fields = Path('/proc/stat').read_text().splitlines()[0].split()
+    if fields[0] != 'cpu':
+        raise ValueError('Statistiques CPU indisponibles.')
+    values = [int(x) for x in fields[1:9]]
+    if len(values) < 4:
+        raise ValueError('Statistiques CPU incomplètes.')
+    return sum(values), values[3] + (values[4] if len(values) > 4 else 0)
+
+
+def cpu_usage():
+    total1, idle1 = cpu_times()
+    time.sleep(0.25)
+    total2, idle2 = cpu_times()
+    delta = total2 - total1
+    if delta <= 0:
+        raise ValueError('Mesure CPU indisponible.')
+    return max(0.0, min(100.0, (1 - (idle2 - idle1) / delta) * 100))
+
+
+def memory():
+    values = {}
+    for line in Path('/proc/meminfo').read_text().splitlines():
+        key, _, data = line.partition(':')
+        if key in ('MemTotal', 'MemAvailable'):
+            values[key] = int(data.split()[0])
+    total = values['MemTotal']
+    available = values['MemAvailable']
+    if total <= 0:
+        raise ValueError('Mémoire indisponible.')
+    return (total - available) / total * 100
+
+
+def temperatures():
+    results = []
+    for name in sorted(glob.glob('/sys/class/hwmon/hwmon*/temp*_input')):
+        p = Path(name)
+        try:
+            value = int(p.read_text().strip()) / 1000
+            if not -100 <= value <= 250:
+                continue
+            label = p.with_name(p.name.replace('_input', '_label'))
+            chip = p.parent / 'name'
+            device = chip.read_text().strip() if chip.is_file() else p.parent.name
+            sensor = label.read_text().strip() if label.is_file() else p.stem
+            results.append((device, sensor, value))
+        except (OSError, ValueError):
+            continue
+    return results
+
+
+def gpu_usage():
+    results = []
+    for name in sorted(glob.glob('/sys/class/drm/card[0-9]*/device/gpu_busy_percent')):
+        p = Path(name)
+        try:
+            value = int(p.read_text().strip())
+            if 0 <= value <= 100:
+                results.append((p.parent.parent.name, value))
+        except (OSError, ValueError):
+            continue
+    return results
+
+
+def status():
+    try:
+        print('Profil actif :', command('powerprofilesctl', 'get').stdout.strip())
+    except (OSError, subprocess.SubprocessError):
+        print('Profil actif : indisponible (power-profiles-daemon absent ou inaccessible).')
+    try:
+        print(f'CPU : {cpu_usage():.1f} % (mesure instantanée)')
+    except (OSError, ValueError, IndexError):
+        print('CPU : indisponible')
+    try:
+        print(f'RAM : {memory():.1f} % utilisée (hors mémoire disponible)')
+    except (OSError, ValueError, KeyError, IndexError):
+        print('RAM : indisponible')
+    gpus = gpu_usage()
+    if not gpus: print('GPU : utilisation indisponible pour ce pilote.')
+    for device, value in gpus: print(f'GPU {device} : {value} %')
+    readings = temperatures()
+    if not readings: print('Températures : aucune sonde accessible.')
+    for device, sensor, value in readings: print(f'Température {device} / {sensor} : {value:.1f} °C')
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Profils d’énergie et indicateurs PlainOS')
+    sub = parser.add_subparsers(dest='operation', required=True)
+    sub.add_parser('list', help='afficher les profils pris en charge')
+    sub.add_parser('status', help='afficher les mesures disponibles')
+    change = sub.add_parser('apply', help='demander un profil pris en charge')
+    change.add_argument('profile', choices=list(PROFILES))
+    args = parser.parse_args()
+    try:
+        if args.operation == 'list': profiles()
+        elif args.operation == 'status': status()
+        else: apply(args.profile)
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        print(f'Plain Performance : {exc}', file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__': sys.exit(main())

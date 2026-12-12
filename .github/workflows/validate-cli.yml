@@ -1,0 +1,43 @@
+name: Validate PlainOS CLI on Debian 13
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Debian package metadata
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3 pciutils usbutils procps util-linux ca-certificates
+      - name: Verify requested Debian 13 package availability
+        run: |
+          for package in fastfetch btop ncdu micro zoxide fzf eza bat ripgrep tldr tmux htop xserver-xorg-video-vmware power-profiles-daemon libnotify-bin; do
+            apt-cache show "$package" > /dev/null || { echo "Missing Debian package: $package"; exit 1; }
+          done
+      - name: Run isolated integration tests
+        run: |
+          python3 -m unittest discover -s tests/integration -p 'test_version_consistency.py' -v
+          python3 -m unittest discover -s tests/integration -p 'test_plain_performance.py' -v
+          python3 -m unittest discover -s tests/integration -p 'test_plain_backup.py' -v
+          python3 -m unittest discover -s tests/integration -p 'test_plain_appimage.py' -v
+          python3 -m unittest discover -s tests/integration -p 'test_plain_apps.py' -v
+          python3 -m unittest discover -s tests/integration -p 'test_plain_pkg.py' -v
+          python3 -m unittest discover -s tests/integration -p 'test_plain_system.py' -v
+          python3 -m unittest discover -s tests/integration -p 'test_plain_update_check.py' -v
+      - name: Check real APT read-only operations
+        run: |
+          bash scripts/system/plain-apps list
+          bash scripts/system/plain-apps preview vlc
+          bash scripts/system/plain-pkg search bash
+          bash scripts/system/plain-pkg info bash
+          bash scripts/system/plain-pkg depends bash
+          bash scripts/system/plain-pkg plan bash
+          bash scripts/system/plain-system status

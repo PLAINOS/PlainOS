@@ -20,6 +20,11 @@ MARKER = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "pla
 PAGES = [
     ("Bienvenue", "Bienvenue sur PlainOS !",
      "Votre système, votre liberté.\n\nUn environnement moderne et entièrement personnalisable.", []),
+    ("Compte", "Créez votre compte",
+     "Dans « Utilisateurs », cliquez sur « Ajouter un utilisateur », choisissez un nom et un "
+     "mot de passe, puis déconnectez-vous pour l'utiliser.\n\n"
+     "En mode Live (sans installation), les comptes sont effacés au redémarrage.",
+     [("Créer un compte", ["systemsettings", "kcm_users"])]),
     ("Réseau", "Wi-Fi et Bluetooth",
      "Choisissez votre réseau Wi-Fi ou associez un appareil Bluetooth.\n\n"
      "Dans une machine virtuelle, seule une connexion filaire apparaît, sauf si un "

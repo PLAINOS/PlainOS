@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Explicit backups, integrity verification and non-destructive restore."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import stat
+import sys
+import zipfile
+
+MANIFEST = 'plain-backup-manifest.json'
+MAX_MANIFEST = 16 * 1024 * 1024
+CHUNK = 1024 * 1024
+
+
+def fail(message):
+    raise ValueError(message)
+
+
+def digest_stream(reader, writer=None):
+    digest = hashlib.sha256()
+    size = 0
+    while True:
+        block = reader.read(CHUNK)
+        if not block:
+            break
+        size += len(block)
+        digest.update(block)
+        if writer is not None:
+            writer.write(block)
+    return size, digest.hexdigest()
+
+
+def safe_name(name):
+    if not isinstance(name, str) or '\\' in name or '\x00' in name:
+        fail('Nom de fichier invalide dans la sauvegarde.')
+    parts = name.split('/')
+    if len(parts) < 3 or parts[0] != 'files' or not parts[1].isdigit() or any(p in ('', '.', '..') for p in parts):
+        fail('Chemin non autorisé dans la sauvegarde : ' + name)
+    return parts
+
+
+def add_source(archive, source, index, entries):
+    # Symlinks and special files are rejected, including symlinked descendants.
+    def visit(path, relative):
+        info = path.lstat()
+        if stat.S_ISLNK(info.st_mode):
+            fail('Lien symbolique non pris en charge : ' + str(path))
+        if stat.S_ISDIR(info.st_mode):
+            for child in sorted(path.iterdir()):
+                visit(child, relative / child.name)
+            return
+        if not stat.S_ISREG(info.st_mode):
+            fail('Fichier spécial non pris en charge : ' + str(path))
+        name = 'files/' + str(index) + '/' + relative.as_posix()
+        safe_name(name)
+        # O_NOFOLLOW closes the gap if a final component changes to a symlink.
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as src:
+            if not stat.S_ISREG(os.fstat(src.fileno()).st_mode):
+                fail('Le fichier a changé pendant la sauvegarde : ' + str(path))
+            with archive.open(name, 'w', force_zip64=True) as dst:
+                size, sha = digest_stream(src, dst)
+        entries.append({'name': name, 'size': size, 'sha256': sha})
+    if source.is_dir():
+        visit(source, PurePosixPath(source.name))
+    else:
+        visit(source, PurePosixPath(source.name))
+
+
+def create(output, sources):
+    if not sources:
+        fail('Choisir au moins une source.')
+    # Reject symlinked source roots before resolving. Input files must exist.
+    for source in sources:
+        if source.is_symlink() or not source.exists() or not source.name:
+            fail('Source inexistante ou lien symbolique : ' + str(source))
+    resolved = [p.resolve(strict=True) for p in sources]
+    destination = output.resolve(strict=False)
+    if any(destination == p or (p.is_dir() and destination.is_relative_to(p)) for p in resolved):
+        fail('La sauvegarde doit être en dehors des dossiers sauvegardés.')
+    entries = []
+    try:
+        # Backups may contain private files or system secrets; never create a
+        # world-readable archive, regardless of the caller's umask.
+        fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, 'wb') as raw:
+            try:
+                with zipfile.ZipFile(raw, 'w', compression=zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
+                    for index, source in enumerate(sources):
+                        add_source(archive, source, index, entries)
+                    manifest = {'format': 'plain-backup-v1', 'sources': [str(p) for p in resolved], 'files': entries}
+                    encoded = json.dumps(manifest, ensure_ascii=False, indent=2).encode('utf-8')
+                    if len(encoded) > MAX_MANIFEST:
+                        fail('Manifeste trop volumineux.')
+                    archive.writestr(MANIFEST, encoded)
+            except BaseException:
+                raw.close()
+                output.unlink(missing_ok=True)
+                raise
+    except FileExistsError:
+        fail('Le fichier de sauvegarde existe déjà ; il ne sera pas remplacé.')
+    print(f'Sauvegarde créée : {output} ({len(entries)} fichiers).')
+
+
+def validate(archive):
+    infos = archive.infolist()
+    names = [info.filename for info in infos]
+    if len(names) != len(set(names)) or names.count(MANIFEST) != 1:
+        fail('Archive invalide : entrées dupliquées ou manifeste absent.')
+    mi = archive.getinfo(MANIFEST)
+    if mi.file_size > MAX_MANIFEST:
+        fail('Manifeste trop volumineux.')
+    manifest = json.loads(archive.read(mi))
+    if not isinstance(manifest, dict) or manifest.get('format') != 'plain-backup-v1' or not isinstance(manifest.get('files'), list):
+        fail('Format de sauvegarde inconnu.')
+    files = manifest['files']
+    seen = set()
+    for item in files:
+        if not isinstance(item, dict):
+            fail('Entrée de manifeste invalide.')
+        name = item.get('name')
+        safe_name(name)
+        if name in seen or name not in names:
+            fail('Fichier manquant ou dupliqué dans le manifeste.')
+        seen.add(name)
+        info = archive.getinfo(name)
+        mode = info.external_attr >> 16
+        if info.is_dir() or stat.S_ISLNK(mode):
+            fail('Type de fichier non autorisé : ' + name)
+        if not isinstance(item.get('size'), int) or isinstance(item['size'], bool) or item['size'] < 0 or info.file_size != item['size']:
+            fail('Taille invalide : ' + name)
+        if not isinstance(item.get('sha256'), str) or len(item['sha256']) != 64:
+            fail('Empreinte invalide : ' + name)
+        with archive.open(info) as data:
+            size, sha = digest_stream(data)
+        if size != item['size'] or sha != item['sha256']:
+            fail('Vérification échouée : ' + name)
+    if set(names) != seen | {MANIFEST}:
+        fail('Entrée non déclarée dans la sauvegarde.')
+    return files
+
+
+def verify(path, restore=None):
+    with zipfile.ZipFile(path, 'r') as archive:
+        files = validate(archive)
+        print(f'Intégrité vérifiée : {len(files)} fichiers. Une somme ne prouve pas l’origine de la sauvegarde.')
+        if restore is None:
+            return
+        # No automatic merge, replacement, privileged writes or original paths.
+        restore.mkdir(mode=0o700, parents=False, exist_ok=False)
+        try:
+            for item in files:
+                parts = safe_name(item['name'])
+                target = restore.joinpath(*parts[1:])
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with archive.open(item['name']) as src, open(target, 'xb') as dst:
+                    size, sha = digest_stream(src, dst)
+                if size != item['size'] or sha != item['sha256']:
+                    fail('Vérification échouée pendant la restauration : ' + item['name'])
+        except BaseException:
+            # Leave partial output visible for manual removal; never remove user data.
+            print('Restauration interrompue ; le dossier partiel est conservé : ' + str(restore), file=sys.stderr)
+            raise
+        print('Fichiers restaurés dans : ' + str(restore))
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Plain Backup — sauvegarde explicite et restauration sans écrasement')
+    sub = parser.add_subparsers(dest='action', required=True)
+    make = sub.add_parser('create', help='créer une archive sur le disque choisi')
+    make.add_argument('--output', required=True, type=Path)
+    make.add_argument('sources', nargs='+', type=Path)
+    check = sub.add_parser('verify', help='vérifier intégralement les empreintes')
+    check.add_argument('archive', type=Path)
+    restore = sub.add_parser('restore', help='restaurer dans un nouveau dossier')
+    restore.add_argument('archive', type=Path)
+    restore.add_argument('--to', required=True, type=Path)
+    args = parser.parse_args()
+    try:
+        if args.action == 'create': create(args.output, args.sources)
+        elif args.action == 'verify': verify(args.archive)
+        else: verify(args.archive, args.to)
+    except (OSError, ValueError, zipfile.BadZipFile, RuntimeError, json.JSONDecodeError) as exc:
+        print('Erreur Plain Backup : ' + str(exc), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__': sys.exit(main())

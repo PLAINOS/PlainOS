@@ -14,6 +14,13 @@ host_arch="$(dpkg --print-architecture)"
 command -v lb >/dev/null || { echo 'Installe live-build et ses dépendances.' >&2; exit 1; }
 work="$root/build/live-$variant-$arch"
 mkdir -p "$root/artifacts/$variant/$arch" "$work"
+# live-build caches package lists, chroots and staged sources. Reusing them can
+# silently ship an old image after a source or package update.
+if [[ -e "$work/.plainos-generated-build" ]]; then
+    echo "Espace de construction existant : $work" >&2
+    echo "Supprime ce dossier de construction uniquement, puis relance pour reconstruire avec les sources et paquets actuels." >&2
+    exit 1
+fi
 if [[ ! -e "$work/.plainos-generated-build" ]]; then
     [[ -z "$(ls -A "$work")" ]] || { echo 'Refus de remplacer un dossier existant.' >&2; exit 2; }
     cp -a "$root/debian-live/auto" "$root/debian-live/config" "$work/"
@@ -37,10 +44,15 @@ if [[ ! -e "$work/.plainos-generated-build" ]]; then
         install -Dm644 "$root/debian-live/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop" "$work/config/includes.chroot/etc/xdg/autostart/plain-desktop-shortcuts.desktop"
         "$root/scripts/stage-extras.sh" "$work/config/includes.chroot"
         for deb in "$root"/artifacts/plain-store_*_"$arch".deb; do
-            [[ -e "$deb" ]] || { echo 'AVERTISSEMENT : Plain Store absent (lancer scripts/package-store.sh).' >&2; continue; }
-            install -Dm644 "$deb" "$work/config/includes.chroot/opt/plainos-pkgs/$(basename "$deb")"
+            [[ -e "$deb" ]] || { echo 'Plain Store absent : lancer scripts/package-store.sh.' >&2; exit 1; }
+            install -Dm644 "$deb" "$work/config/includes.chroot_before_packages/opt/plainos-pkgs/$(basename "$deb")"
         done
     fi
+    install -Dm755 "$root/scripts/system/plain-pkg" "$work/config/includes.chroot/usr/local/bin/plain-pkg"
+    install -Dm755 "$root/scripts/system/plain-backup" "$work/config/includes.chroot/usr/local/bin/plain-backup"
+    install -Dm644 "$root/docs/system/APPROCHE-MODULAIRE.md" "$work/config/includes.chroot/usr/share/doc/plainos/APPROCHE-MODULAIRE.md"
+    install -Dm644 "$root/docs/system/SAUVEGARDE.md" "$work/config/includes.chroot/usr/share/doc/plainos/SAUVEGARDE.md"
+    install -Dm644 "$root/docs/system/PERFORMANCES.md" "$work/config/includes.chroot/usr/share/doc/plainos/PERFORMANCES.md"
     install -Dm755 "$root/scripts/plain-game" "$work/config/includes.chroot/usr/local/bin/plain-game"
     install -Dm755 "$root/scripts/plain-driver-update" "$work/config/includes.chroot/usr/local/bin/plain-driver-update"
     sed -i "s/^linux-image-amd64$/linux-image-$arch/" "$work/config/package-lists/plainos-base.list.chroot"

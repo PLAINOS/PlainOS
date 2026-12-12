@@ -10,8 +10,8 @@ Examiner d'abord le paquet et son empreinte :
 
 ```bash
 (cd artifacts && sha256sum -c plain-store.SHA256SUMS)
-dpkg-deb --info artifacts/plain-store_0.2.0-1_amd64.deb
-sudo apt install ./artifacts/plain-store_0.2.0-1_amd64.deb
+dpkg-deb --info artifacts/plain-store_0.3.0-1_amd64.deb
+sudo apt install ./artifacts/plain-store_0.3.0-1_amd64.deb
 plain-store --language fr
 ```
 

@@ -25,6 +25,7 @@ libqt6svg6
 xwayland
 xserver-xorg-core
 xserver-xorg-video-vesa
+xserver-xorg-video-vmware
 xserver-xorg-input-libinput
 libgl1-mesa-dri
 mesa-vulkan-drivers
@@ -37,3 +38,16 @@ firefox-esr
 # Raccourcis automatiques (plain-desktop-shortcuts) : xdg-user-dir et gio.
 xdg-user-dirs
 libglib2.0-bin
+# Outils terminal Debian (sans dépôt tiers ni remplacement d'APT).
+fastfetch
+btop
+ncdu
+micro
+zoxide
+fzf
+eza
+bat
+ripgrep
+tealdeer
+tmux
+htop

@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Install only explicitly selected applications from configured APT sources.
+set -euo pipefail
+usage() {
+    cat <<'HELP'
+Usage : plain-apps list
+        plain-apps preview APPLICATION [APPLICATION ...]
+        plain-apps install APPLICATION [APPLICATION ...]
+
+Applications : vlc gimp krita kdenlive obs libreoffice thunderbird
+               keepassxc filelight kdeconnect lutris mangohud gamemode
+preview simule sans modifier le système ; install montre une simulation,
+puis demande confirmation avant d'appeler APT. Aucune source n'est ajoutée.
+HELP
+}
+command=${1:-}
+case "$command" in
+    list) [[ $# -eq 1 ]] || { usage >&2; exit 2; }; usage; exit 0 ;;
+    preview|install) shift ;;
+    *) usage >&2; exit 2 ;;
+esac
+[[ $# -gt 0 ]] || { usage >&2; exit 2; }
+packages=()
+for app in "$@"; do
+    case "$app" in
+        vlc|gimp|krita|kdenlive|libreoffice|thunderbird|keepassxc|filelight|kdeconnect|lutris|mangohud|gamemode) packages+=("$app") ;;
+        obs) packages+=(obs-studio) ;;
+        *) printf 'Application inconnue : %s\n' "$app" >&2; exit 2 ;;
+    esac
+done
+printf 'Paquets demandés : %s\n' "${packages[*]}"
+printf 'Simulation APT (aucune modification) :\n'
+apt-get --simulate --no-remove install -- "${packages[@]}"
+[[ "$command" == install ]] || exit 0
+if [[ ! -t 0 ]]; then
+    echo 'Confirmation interactive requise ; aucune installation lancée.' >&2
+    exit 1
+fi
+read -r -p 'Installer ces applications avec APT ? Tape oui pour continuer : ' answer
+[[ "$answer" == oui ]] || { echo 'Installation annulée.'; exit 0; }
+# APT resolves again with its own confirmation and configured trust policy.
+if [[ $EUID -eq 0 ]]; then
+    apt-get --no-remove install -- "${packages[@]}"
+else
+    sudo apt-get --no-remove install -- "${packages[@]}"
+fi

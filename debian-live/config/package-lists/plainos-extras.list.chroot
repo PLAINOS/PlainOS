@@ -18,6 +18,7 @@ libspa-0.2-bluetooth
 plasma-discover
 plasma-discover-backend-flatpak
 kdialog
+libnotify-bin
 # Programmes Windows
 wine
 wine64
@@ -28,4 +29,7 @@ kde-config-gtk-style
 kde-config-sddm
 plasma-widgets-addons
 plasma-systemmonitor
+power-profiles-daemon
 ksystemstats
+# Création et gestion des comptes
+accountsservice

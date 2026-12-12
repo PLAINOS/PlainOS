@@ -1,4 +1,4 @@
-// Disposition PlainOS : barre en bas, dock flottant au-dessus, widgets système.
+// Disposition PlainOS : barre en bas, dock flottant au-dessus.
 // Appliquée aux nouveaux comptes. Tout reste modifiable (clic droit > mode édition).
 var bar = new Panel;
 bar.location = "bottom";
@@ -27,8 +27,4 @@ for (var i = 0; i < all.length; ++i) {
     d.wallpaperPlugin = "org.kde.image";
     d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
     d.writeConfig("Image", "file:///usr/share/wallpapers/PlainOS-Crepuscule/");
-    var screen = screenGeometry(d.screen);
-    var x = Math.max(0, screen.width - 336);
-    d.addWidget("org.kde.plasma.systemmonitor.cpu", x, 16, 320, 176);
-    d.addWidget("org.kde.plasma.systemmonitor.memory", x, 208, 320, 176);
 }

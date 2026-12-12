@@ -21,7 +21,21 @@ dans `apps/plain-store/README.md`. Avant une publication : auditer les permissio
 les interruptions réseau, les conflits de verrous, les scripts mainteneurs et le
 comportement des agents Polkit sous Plasma.
 
-Le projet n'a pas de service d'assistance ni de canal de signalement privé déployé.
-Ne pas joindre de mots de passe, clés ou données personnelles à un rapport public.
-L'adresse `.invalid` des métadonnées du paquet est volontairement non routable et
-devra être remplacée par une identité de maintenance réelle avant publication.
+## Signaler une faille
+
+**Ne publie pas une faille dans une issue publique.**
+
+1. Utilise le signalement privé de GitHub : onglet **Security** du dépôt → **Report a vulnerability**.
+2. Décris le problème, les étapes pour le reproduire, la version concernée (fichier `VERSION`) et son impact.
+3. N'ajoute aucun mot de passe, clé ou donnée personnelle.
+
+> **À activer par le propriétaire du dépôt :** *Settings → Code security → Private vulnerability reporting.*
+> Tant que ce n'est pas fait, le bouton n'existe pas ; dans ce cas, ouvre une issue **sans détail technique**
+> pour demander un canal privé.
+
+Il n'existe pas encore de délai de réponse garanti ni de service d'assistance : le projet est en développement.
+
+## Publications
+
+Chaque Release d'ISO fournit un fichier `SHA256SUMS`. Il permet de détecter un téléchargement corrompu, **pas**
+de prouver l'origine du fichier : les publications ne sont pas encore signées.
